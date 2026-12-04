@@ -1886,5 +1886,37 @@ class Component extends DCLogic {
   }
 }
 </script>
+
+<!-- Aviso de conteúdo (idade mínima editável em data-age) -->
+<div id="eion-agegate" data-age="18" hidden role="dialog" aria-modal="true" aria-labelledby="eion-agegate-t">
+  <div class="eag-box">
+    <div class="eag-age">18+</div>
+    <h2 id="eion-agegate-t">Mature Content</h2>
+    <p>Eion is a dark fantasy setting. This site contains artwork and text with violence, horror and partial nudity, intended for mature readers.</p>
+    <p class="eag-q">By entering, you confirm you are at least <b class="eag-n">18</b> years old.</p>
+    <div class="eag-btns"><button type="button" id="eag-yes">Enter</button><a id="eag-no" href="https://www.google.com/">Leave</a></div>
+  </div>
+</div>
+<style>
+#eion-agegate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,rgba(36,27,18,.96),rgba(12,8,5,.99));}
+#eion-agegate[hidden]{display:none}
+#eion-agegate .eag-box{max-width:460px;text-align:center;color:#f0e6d1;font-family:'EB Garamond',Georgia,serif;border:1px solid rgba(226,145,28,.45);padding:36px 32px;background:rgba(12,8,5,.7);box-shadow:0 0 60px rgba(0,0,0,.8)}
+#eion-agegate .eag-age{display:inline-block;font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:#e2911c;border:2px solid #e2911c;border-radius:50%;width:64px;height:64px;line-height:60px;margin-bottom:14px}
+#eion-agegate h2{font-family:'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;color:#e2911c;font-size:22px;margin:0 0 14px}
+#eion-agegate p{font-size:17px;line-height:1.5;margin:0 0 12px}
+#eion-agegate .eag-btns{display:flex;gap:14px;justify-content:center;margin-top:22px}
+#eion-agegate button,#eion-agegate a{font-family:'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;font-size:14px;padding:10px 26px;cursor:pointer;text-decoration:none;border:1px solid #e2911c}
+#eion-agegate button{background:linear-gradient(#e2911c,#c26a12);color:#0c0805;font-weight:700}
+#eion-agegate a{background:transparent;color:#f0e6d1}
+#eion-agegate button:hover{filter:brightness(1.12)} #eion-agegate a:hover{border-color:#9c2f26;color:#9c2f26}
+html.eag-lock,html.eag-lock body{overflow:hidden}
+</style>
+<script>
+(function(){var g=document.getElementById('eion-agegate');if(!g)return;var age=g.getAttribute('data-age')||'18',K='eion-agegate-ok-'+age;
+g.querySelector('.eag-age').textContent=age+'+';g.querySelector('.eag-n').textContent=age;
+var ok=false;try{ok=localStorage.getItem(K)==='1'}catch(e){}
+if(ok)return;g.hidden=false;document.documentElement.classList.add('eag-lock');
+document.getElementById('eag-yes').addEventListener('click',function(){try{localStorage.setItem(K,'1')}catch(e){}g.hidden=true;document.documentElement.classList.remove('eag-lock')});})();
+</script>
 </body>
 </html>
