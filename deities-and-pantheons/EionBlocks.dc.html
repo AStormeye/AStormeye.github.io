@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
+  <sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}">
+    <div style="font-family:'Cinzel',serif;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--acd,#c26a12);margin:18px 0 8px;">{{ b.text }}</div>
+  </sc-if>
+  <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}">
+    <p style="{{ b.pStyle }}"><sc-for list="{{ b.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></p>
+  </sc-if>
+  <sc-if value="{{ b.isUl }}" hint-placeholder-val="{{ false }}">
+    <ul style="{{ b.ulStyle }}">
+      <sc-for list="{{ b.items }}" as="it" hint-placeholder-count="2">
+        <li style="margin:0 0 6px;"><sc-for list="{{ it.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></li>
+      </sc-for>
+    </ul>
+  </sc-if>
+  <sc-if value="{{ b.isQuote }}" hint-placeholder-val="{{ false }}">
+    <div style="margin:6px 0 16px;padding:14px 20px;border-top:1px solid var(--acline,rgba(194,106,18,.3));border-bottom:1px solid var(--acline,rgba(194,106,18,.3));font-style:italic;font-size:17px;line-height:1.6;color:#544a3e;">
+      <sc-for list="{{ b.lines }}" as="ln" hint-placeholder-count="2">
+        <div><sc-for list="{{ ln.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
+    <div style="overflow-x:auto;margin:6px 0 16px;">
+      <table style="border-collapse:collapse;width:100%;font-size:15px;line-height:1.4;color:#2f271e;">
+        <thead><tr>
+          <sc-for list="{{ b.head }}" as="hc" hint-placeholder-count="2">
+            <th style="font-family:'Cinzel',serif;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:left;background:#211a13;color:#f0d9a8;padding:7px 9px;">{{ hc.text }}</th>
+          </sc-for>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{ b.rows }}" as="row" hint-placeholder-count="2">
+            <tr style="{{ row.st }}">
+              <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="2">
+                <td style="padding:6px 9px;border-bottom:1px solid rgba(194,106,18,.18);vertical-align:top;"><sc-for list="{{ c.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></td>
+              </sc-for>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </sc-if>
+  <sc-if value="{{ b.isAbility }}" hint-placeholder-val="{{ false }}">
+    <div id="{{ b.anchor }}" style="break-inside:avoid;margin:8px 0 16px;padding:12px 16px 10px;background:rgba(194,106,18,.06);border-left:0;border-top:1px solid var(--acline,rgba(194,106,18,.3));border-bottom:1px solid var(--acline,rgba(194,106,18,.3));font-size:15.5px;line-height:1.5;color:#2f271e;">
+      <div style="display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--acd,#c26a12);padding-bottom:3px;margin-bottom:6px;">
+        <span style="font-family:'Cinzel',serif;font-weight:700;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase;color:#211a13;">{{ b.name }}</span>
+        <span><sc-for list="{{ b.glyphs }}" as="g" hint-placeholder-count="1"><span style="{{ g.st }}">{{ g.text }}</span></sc-for></span>
+        <span style="margin-left:auto;font-family:'Cinzel',serif;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#211a13;white-space:nowrap;">{{ b.levelLabel }}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px;">
+        <sc-for list="{{ b.traits }}" as="tr" hint-placeholder-count="1"><span style="{{ tr.st }}">{{ tr.label }}</span></sc-for>
+      </div>
+      <sc-for list="{{ b.entries }}" as="en" hint-placeholder-count="1">
+        <div style="{{ en.st }}"><b style="font-weight:700;color:#211a13;">{{ en.label }}</b> <sc-for list="{{ en.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></div>
+      </sc-for>
+      <sc-for list="{{ b.lines }}" as="ln" hint-placeholder-count="1">
+        <p style="{{ ln.st }}"><sc-for list="{{ ln.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></p>
+      </sc-for>
+    </div>
+  </sc-if>
+</sc-for>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:640,&quot;height&quot;:300},&quot;blocks&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;Array&lt;object&gt;&quot;}}"></script>
+</body>
+</html>

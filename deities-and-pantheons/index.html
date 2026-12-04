@@ -12,9 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <script src="codex-data.js"></script>
-<script src="ancestries-data.js"></script>
+<script src="data/eion-ancestries-core.js"></script>
+<script src="data/eion-options.js"></script>
+<script src="data/eion-modules.js"></script>
 <style>
+  @font-face { font-family: "Pathfinder2eActions"; src: url("fonts/Pathfinder2eActions.woff2") format("woff2"); font-display: block; }
   * { box-sizing: border-box; }
+  a { color: #b5620f; } a:hover { color: #e2911c; } a:not([href]) { color: inherit; }
   body { margin: 0; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { background: rgba(160,130,80,.5); border-radius: 6px; }
@@ -37,8 +41,8 @@
         <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:#e2911c;text-transform:uppercase;margin-top:14px;">Impérios Despedaçados · Codex of the Ninth World</div>
         <p style="font-size:19px;color:#a2937b;max-width:640px;margin:26px 0 0;font-style:italic;">Choose a chapter of the Codex.</p>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
-        <sc-for list="{{ chapterCards }}" as="ch" hint-placeholder-count="2">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;">
+        <sc-for list="{{ chapterCards }}" as="ch" hint-placeholder-count="3">
           <div onClick="{{ ch.go }}" style="{{ ch.cardStyle }}">
             <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;">
               <span style="font-family:'Cinzel',serif;font-weight:700;font-size:54px;line-height:1;{{ ch.numStyle }}">{{ ch.numeral }}</span>
@@ -61,7 +65,7 @@
         <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(106,79,196,.42),transparent);"></span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
-        <sc-for list="{{ moduleCards }}" as="md" hint-placeholder-count="1">
+        <sc-for list="{{ moduleCards }}" as="md" hint-placeholder-count="2">
           <div onClick="{{ md.go }}" style="{{ md.cardStyle }}">
             <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;">
               <span style="font-family:'Cinzel',serif;font-weight:700;font-size:54px;line-height:1;{{ md.numStyle }}">{{ md.numeral }}</span>
@@ -95,7 +99,7 @@
 
       <header style="max-width:760px;">
         <p style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.34em;font-size:12px;text-transform:uppercase;color:#6a4fc4;margin:0 0 14px;">{{ t.kicker }}</p>
-        <h1 style="font-family:'Cinzel',serif;font-weight:700;font-size:58px;line-height:1.02;color:#f0e6d1;margin:0;">Trovador <span style="background:linear-gradient(180deg,#8b6fe0,#6a4fc4);-webkit-background-clip:text;background-clip:text;color:transparent;">Shapeshift</span></h1>
+        <h1 style="font-family:'Cinzel',serif;font-weight:700;font-size:58px;line-height:1.02;color:#f0e6d1;margin:0;">Trovador <span style="background:linear-gradient(180deg,#8b6fe0,#6a4fc4);-webkit-background-clip:text;background-clip:text;color:transparent;">{{ t.titleB }}</span></h1>
         <div style="height:2px;width:180px;margin:22px 0 20px;background:linear-gradient(90deg,#8b6fe0,transparent);"></div>
         <p style="font-style:italic;font-size:21px;color:#c3b199;margin:0;max-width:60ch;">{{ t.tagline }}</p>
       </header>
@@ -115,18 +119,21 @@
         </div>
 
         <aside style="background:#fdfaf4;color:#3f362d;border:1px solid rgba(106,79,196,.3);box-shadow:0 34px 90px rgba(20,12,4,.5);padding:30px 30px 28px;">
+          <sc-if value="{{ t.hasCover }}" hint-placeholder-val="{{ false }}">
+            <div role="img" aria-label="{{ t.name }}" style="{{ t.coverStyle }}"></div>
+          </sc-if>
           <p style="font-family:'Cinzel',serif;font-weight:600;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#6a4fc4;margin:0 0 6px;">{{ t.installEyebrow }}</p>
-          <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:#241a13;margin:0 0 4px;">Trovador Shapeshift</h2>
+          <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:#241a13;margin:0 0 4px;">{{ t.name }}</h2>
           <p style="font-family:'Courier New',monospace;font-size:12px;color:#8a7355;margin:0 0 20px;">{{ t.version }}</p>
 
           <p style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6a4fc4;margin:0 0 8px;">{{ t.manifestLabel }}</p>
           <div style="display:flex;gap:8px;align-items:stretch;">
-            <input type="text" readOnly="{{ true }}" ref="{{ manifestRef }}" value="https://github.com/AStormeye/trovador-shapeshift/releases/latest/download/module.json" style="flex:1;min-width:0;font-family:'Courier New',monospace;font-size:12px;color:#4a4038;background:#f4eddd;border:1px solid rgba(106,79,196,.3);padding:11px 12px;border-radius:2px;">
+            <input type="text" readOnly="{{ true }}" ref="{{ manifestRef }}" value="{{ t.manifest }}" style="flex:1;min-width:0;font-family:'Courier New',monospace;font-size:12px;color:#4a4038;background:#f4eddd;border:1px solid rgba(106,79,196,.3);padding:11px 12px;border-radius:2px;">
             <button onClick="{{ copyManifest }}" style="{{ copyBtnStyle }}">{{ t.copyLabel }}</button>
           </div>
           <p style="font-size:14px;color:#6f6152;margin:12px 0 0;line-height:1.5;"><sc-for list="{{ t.hint }}" as="h2" hint-placeholder-count="6"><span style="{{ h2.style }}">{{ h2.text }}</span></sc-for></p>
 
-          <a href="https://github.com/AStormeye/trovador-shapeshift/releases/latest" target="_blank" rel="noopener" style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.12em;font-size:13px;text-transform:uppercase;border:1px solid #6a4fc4;border-radius:2px;background:#8b6fe0;color:#1a1226;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;margin-top:22px;" style-hover="background:#241a13;color:#e9defb;border-color:#241a13;">{{ t.download }}</a>
+          <a href="{{ t.downloadHref }}" target="_blank" rel="noopener" style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.12em;font-size:13px;text-transform:uppercase;border:1px solid #6a4fc4;border-radius:2px;background:#8b6fe0;color:#1a1226;text-decoration:none;display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;margin-top:22px;" style-hover="background:#241a13;color:#e9defb;border-color:#241a13;">{{ t.download }}</a>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
             <sc-for list="{{ t.links }}" as="l" hint-placeholder-count="3">
@@ -149,7 +156,7 @@
         <p style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.24em;font-size:12px;text-transform:uppercase;color:#6a4fc4;margin:0 0 16px;display:flex;align-items:center;gap:14px;">{{ t.demo }}<span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(106,79,196,.52),transparent);"></span></p>
         <sc-if value="{{ hasVideo }}" hint-placeholder-val="{{ false }}">
           <div style="position:relative;width:100%;aspect-ratio:16/9;border:1px solid rgba(106,79,196,.52);background:#0e0a12;box-shadow:0 26px 70px rgba(0,0,0,.5);overflow:hidden;">
-            <iframe src="{{ videoSrc }}" title="Trovador Shapeshift" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+            <iframe src="{{ videoSrc }}" title="{{ t.name }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
           </div>
         </sc-if>
         <sc-if value="{{ noVideo }}" hint-placeholder-val="{{ true }}">
@@ -253,9 +260,9 @@
                 <!-- ART -->
                 <div style="position:relative;width:500px;flex:none;background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.28));">
                   <div style="position:absolute;inset:0;background:radial-gradient(58% 42% at 50% 46%, var(--acglow,rgba(226,145,28,.16)), rgba(255,255,255,0) 70%);"></div>
-                  <sc-if value="{{ d.hasArt }}" hint-placeholder-val="{{ true }}">
+                  <sc-if value="{{ d.hasArt }}" hint-placeholder-val="{{ false }}">
                     <div style="position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:340px;height:44px;background:radial-gradient(ellipse at center, rgba(60,40,14,.2), transparent 70%);"></div>
-                    <img src="{{ d.img }}" alt="{{ d.name }}" style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:98%;height:auto;max-height:660px;object-fit:contain;object-position:top center;mix-blend-mode:multiply;">
+                    <div role="img" aria-label="{{ d.name }}" style="{{ d.imgStyle }}"></div>
                   </sc-if>
                   <sc-if value="{{ noArt }}" hint-placeholder-val="{{ false }}">
                     <div style="position:absolute;top:24px;left:24px;right:24px;bottom:250px;border:1px dashed var(--acborder,rgba(194,106,18,.5));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;line-height:2;padding:20px;">◈ ARTE EM PREPARAÇÃO ◈<br>{{ d.name }}<br><span style="color:var(--acd,#c26a12);">envie a imagem</span></div>
@@ -353,22 +360,53 @@
           <div style="font-family:'Cinzel',serif;letter-spacing:.32em;font-size:11px;color:#4f9a8c;text-transform:uppercase;">Impérios Despedaçados · Ancestries of Eion</div>
         </div>
       </div>
-      <p style="font-size:20px;color:#a2937b;max-width:820px;margin:0 0 52px;font-style:italic;">Chapter II — the peoples of Eion. Choose an ancestry to read its account and the heritages born of it.</p>
-
-      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:26px;">
-        <sc-for list="{{ ancestryCards }}" as="ac" hint-placeholder-count="5">
-          <div onClick="{{ ac.go }}" style="{{ ac.cardStyle }}">
-            <sc-if value="{{ ac.hasArt }}" hint-placeholder-val="{{ false }}"><img src="{{ ac.img }}" alt="" style="{{ ac.artStyle }}"></sc-if>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-              <span style="font-family:'Cinzel',serif;letter-spacing:.24em;font-size:10.5px;text-transform:uppercase;{{ ac.typeStyleStr }}">{{ ac.type }}</span>
-              <span style="width:10px;height:10px;border-radius:50%;{{ ac.dotStyleStr }}"></span>
+      <p style="font-size:20px;color:#a2937b;max-width:820px;margin:0 0 30px;font-style:italic;">Chapter II — the peoples of Eion. Choose an ancestry to read its account, its heritages, and its ancestry feats.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px;border-top:1px solid rgba(160,130,80,.2);border-bottom:1px solid rgba(160,130,80,.2);padding:14px 0;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <sc-for list="{{ gridFilters }}" as="gf" hint-placeholder-count="5">
+            <button onClick="{{ gf.go }}" style="{{ gf.st }}">{{ gf.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7355;">{{ gridSummary }}</div>
+      </div>
+      <div onClick="{{ goShared }}" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;cursor:pointer;background:#211a13;border:1px solid rgba(160,130,80,.3);border-top:3px solid #4f9a8c;padding:18px 24px;margin-bottom:26px;box-shadow:0 20px 60px rgba(0,0,0,.42);transition:transform .16s;" style-hover="transform:translateY(-2px);">
+        <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#4f9a8c;">Shared Lineages</div>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:#f2e6cf;">Abyssal &amp; Umbral</div>
+          <div style="font-style:italic;font-size:15.5px;color:#a2937b;margin-top:2px;">Feats for every character whose ancestry or heritage carries the Abyssal or Umbral trait.</div>
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#4f9a8c;white-space:nowrap;">{{ sharedCount }} ›</div>
+      </div>
+      <div onClick="{{ goVersatile }}" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;cursor:pointer;background:#211a13;border:1px solid rgba(160,130,80,.3);border-top:3px solid #4f9a8c;padding:18px 24px;margin:-12px 0 26px;box-shadow:0 20px 60px rgba(0,0,0,.42);transition:transform .16s;" style-hover="transform:translateY(-2px);">
+        <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#4f9a8c;">Versatile Heritage</div>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:#f2e6cf;">{{ versCount }}</div>
+          <div style="font-style:italic;font-size:15.5px;color:#a2937b;margin-top:2px;">A heritage born into more than one ancestry, keeping the mother's ancestry beneath it.</div>
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#4f9a8c;white-space:nowrap;">Read ›</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:22px;">
+        <sc-for list="{{ ancestryCards }}" as="ac" hint-placeholder-count="12">
+          <div onClick="{{ ac.go }}" style="{{ ac.cardStyle }}" style-hover="transform:translateY(-3px);box-shadow:0 26px 70px rgba(0,0,0,.55);">
+            <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;">
+              <sc-if value="{{ ac.hasArt }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ ac.thumb }}" onError="{{ ac.onErr }}" alt="{{ ac.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;">
+              </sc-if>
+              <sc-if value="{{ ac.pending }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ ac.pendStyle }}">◈ ARTE PENDENTE ◈<br><span style="color:#8a7355;word-break:break-all;">{{ ac.slot }}</span></div>
+              </sc-if>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(14,10,7,0),rgba(14,10,7,.92) 78%);"></div>
+              <img loading="lazy" src="{{ ac.icon }}" alt="" style="{{ ac.iconStyle }}">
+              <div style="position:absolute;left:14px;right:14px;bottom:12px;">
+                <div style="font-family:'Cinzel',serif;font-weight:700;font-size:21px;line-height:1.05;color:#f2e6cf;">{{ ac.name }}</div>
+              </div>
             </div>
-            <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:27px;line-height:1.08;color:#f0e6d1;margin:0 0 12px;">{{ ac.name }}</h2>
-            <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:16.5px;color:#c3b199;margin-bottom:16px;line-height:1.45;">{{ ac.tagline }}</div>
-            <p style="font-size:15px;line-height:1.6;color:#94856e;margin:0 0 22px;">{{ ac.blurb }}</p>
-            <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(160,130,80,.2);padding-top:15px;">
-              <span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7355;">{{ ac.countLabel }}</span>
-              <span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;{{ ac.typeStyleStr }}">Enter ›</span>
+            <div style="display:flex;flex-direction:column;gap:12px;padding:12px 14px 14px;flex:1;">
+              <div style="font-style:italic;font-size:14.5px;line-height:1.4;color:#a2937b;">{{ ac.tagline }}</div>
+              <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(160,130,80,.2);padding-top:10px;">
+                <span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8a7355;">{{ ac.countLabel }}</span>
+                <span style="{{ ac.chipStyle }}">{{ ac.chip }}</span>
+              </div>
             </div>
           </div>
         </sc-for>
@@ -379,106 +417,465 @@
   <!-- ===== CHAPTER II · ANCESTRY VIEW ===== -->
   <sc-if value="{{ showAncestry }}" hint-placeholder-val="{{ false }}">
     <div style="{{ aAccentWrap }}">
-      <div style="max-width:1332px;margin:0 auto;padding:40px 40px 96px;display:flex;flex-direction:column;align-items:center;">
+      <div ref="{{ aTopRef }}" style="max-width:1320px;margin:0 auto;padding:40px 40px 110px;">
 
-        <div style="width:1240px;max-width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px;">
           <button onClick="{{ goAncestryHome }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--acborder,rgba(194,106,18,.5));color:var(--ac,#e2911c);font-family:'Cinzel',serif;letter-spacing:.14em;font-size:11px;text-transform:uppercase;padding:9px 16px;border-radius:2px;cursor:pointer;transition:all .18s;" style-hover="background:var(--ac,#e2911c);color:#1a120a;">‹ All Ancestries</button>
           <div style="display:flex;align-items:center;gap:16px;">
             <div style="text-align:right;">
               <div style="font-family:'Cinzel',serif;letter-spacing:.26em;font-size:11px;color:#8a7355;text-transform:uppercase;">Ancestries of Eion</div>
-              <div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.1em;color:var(--ac,#e2911c);margin-top:3px;">{{ an.name }}</div>
+              <div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.1em;color:var(--ac,#e2911c);margin-top:3px;">{{ av.name }}</div>
             </div>
             <img src="art/trovador-logo.webp" alt="O Trovador" style="width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 12px rgba(226,145,28,.35));">
           </div>
         </div>
 
-        <div style="width:1240px;max-width:100%;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;">
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <sc-for list="{{ aAncestryTabs }}" as="t2" hint-placeholder-count="1">
-                  <button onClick="{{ t2.go }}" style="{{ t2.btnStyle }}">{{ t2.label }}</button>
-                </sc-for>
-              </div>
-              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px;">
-                <div style="font-family:'Cinzel',serif;letter-spacing:.24em;font-size:10px;color:#8a7355;text-transform:uppercase;">Heritages</div>
-                <sc-for list="{{ aHeritageTabs }}" as="t3" hint-placeholder-count="1">
-                  <button onClick="{{ t3.go }}" style="{{ t3.btnStyle }}">{{ t3.label }}</button>
-                </sc-for>
-              </div>
-            </div>
-            <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:.1em;color:var(--ac,#e2911c);white-space:nowrap;">{{ aCounter }}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <sc-for list="{{ aTabs }}" as="tb" hint-placeholder-count="4">
+              <button onClick="{{ tb.go }}" style="{{ tb.st }}">{{ tb.label }}</button>
+            </sc-for>
           </div>
+          <sc-if value="{{ av.isAncestry }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:10px;">
+            <button onClick="{{ aPrev }}" title="Previous ancestry" style="width:38px;height:38px;background:var(--acchip,rgba(226,145,28,.12));border:1px solid var(--acborder,rgba(226,145,28,.4));color:var(--ac,#e6a43a);font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center;transition:all .18s;" style-hover="background:var(--ac,#e2911c);color:#1a120a;">‹</button>
+            <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:.1em;color:var(--ac,#e2911c);white-space:nowrap;min-width:70px;text-align:center;">{{ aCounter }}</div>
+            <button onClick="{{ aNext }}" title="Next ancestry" style="width:38px;height:38px;background:var(--acchip,rgba(226,145,28,.12));border:1px solid var(--acborder,rgba(226,145,28,.4));color:var(--ac,#e6a43a);font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center;transition:all .18s;" style-hover="background:var(--ac,#e2911c);color:#1a120a;">›</button>
+          </div></sc-if>
+        </div>
 
-          <div style="position:relative;">
-            <button onClick="{{ aPrev }}" title="Previous" style="position:absolute;top:50%;left:-54px;transform:translateY(-50%);width:44px;height:64px;background:var(--acchip,rgba(226,145,28,.12));border:1px solid var(--acborder,rgba(226,145,28,.4));color:var(--ac,#e6a43a);font-size:22px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center;transition:all .18s;z-index:5;" style-hover="background:var(--ac,#e2911c);color:#1a120a;">‹</button>
-            <button onClick="{{ aNext }}" title="Next" style="position:absolute;top:50%;right:-54px;transform:translateY(-50%);width:44px;height:64px;background:var(--acchip,rgba(226,145,28,.12));border:1px solid var(--acborder,rgba(226,145,28,.4));color:var(--ac,#e6a43a);font-size:22px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center;transition:all .18s;z-index:5;" style-hover="background:var(--ac,#e2911c);color:#1a120a;">›</button>
-
-            <div style="width:100%;min-height:860px;display:flex;background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 34px 100px rgba(20,12,4,.5);overflow:hidden;position:relative;">
-              <!-- ART -->
-              <div style="position:relative;width:500px;flex:none;background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.28));">
-                <div style="position:absolute;inset:0;background:radial-gradient(58% 42% at 50% 46%, var(--acglow,rgba(226,145,28,.16)), rgba(255,255,255,0) 70%);"></div>
-                <sc-if value="{{ avArtLight }}" hint-placeholder-val="{{ false }}">
-                  <div style="position:absolute;left:50%;bottom:130px;transform:translateX(-50%);width:340px;height:44px;background:radial-gradient(ellipse at center, rgba(60,40,14,.2), transparent 70%);"></div>
-                  <img src="{{ av.img }}" alt="{{ av.name }}" style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:98%;height:auto;max-height:640px;object-fit:contain;object-position:top center;mix-blend-mode:multiply;">
-                </sc-if>
-                <sc-if value="{{ avArtDark }}" hint-placeholder-val="{{ false }}">
-                  <div style="position:absolute;top:24px;left:24px;right:24px;bottom:135px;background:#0e0a07;overflow:hidden;border:1px solid var(--acborder,rgba(194,106,18,.5));box-shadow:0 18px 50px rgba(20,12,4,.35);">
-                    <img src="{{ av.img }}" alt="{{ av.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;">
+        <!-- OVERVIEW -->
+        <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 34px 100px rgba(20,12,4,.5);">
+            <div style="position:relative;background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.28));padding:24px;">
+              <div style="position:sticky;top:24px;">
+                <sc-if value="{{ av.artDark }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid var(--acborder,rgba(194,106,18,.5));box-shadow:0 18px 50px rgba(20,12,4,.35);">
+                    <img loading="lazy" src="{{ av.img }}" alt="{{ av.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;">
                   </div>
                 </sc-if>
-                <sc-if value="{{ avNoArt }}" hint-placeholder-val="{{ true }}">
-                  <div style="position:absolute;top:24px;left:24px;right:24px;bottom:150px;border:1px dashed var(--acborder,rgba(194,106,18,.5));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;line-height:2;padding:20px;">◈ ARTE EM PREPARAÇÃO ◈<br>{{ av.name }}<br><span style="color:var(--acd,#c26a12);">envie a imagem</span></div>
-                </sc-if>
-                <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(180deg,rgba(255,255,255,0),#ffffff 60%);"></div>
-                <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 34px;border-top:1px solid var(--acline,rgba(194,106,18,.22));background:linear-gradient(180deg,rgba(255,255,255,0),#ffffff 24%);">
-                  <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.22em;color:var(--acd,#c26a12);text-transform:uppercase;">{{ av.artNoteLabel }}</div>
-                  <div style="font-size:17px;color:#2a2119;font-style:italic;margin-top:4px;">{{ av.artNote }}</div>
-                </div>
-              </div>
-
-              <!-- TEXT -->
-              <div style="flex:1;padding:48px 52px 40px;display:flex;flex-direction:column;position:relative;">
-                <div style="position:absolute;top:32px;right:44px;display:flex;align-items:center;gap:9px;">
-                  <img src="art/trovador-logo.webp" style="width:28px;height:28px;object-fit:contain;">
-                  <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.24em;color:var(--acd,#c26a12);text-transform:uppercase;line-height:1.3;">O Trovador<br><span style="color:#b09a7e;">Codex</span></div>
-                </div>
-
-                <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;padding-right:150px;line-height:1.5;">{{ av.headerLabel }}</div>
-                <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:62px;line-height:.98;color:#211a13;margin:12px 0 6px;letter-spacing:.01em;">{{ av.name }}</h2>
-                <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:20px;color:var(--acd,#b5620f);margin-bottom:14px;">{{ av.tagline }}</div>
-                <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:20px;"></div>
-
-                <sc-if value="{{ av.hasText }}" hint-placeholder-val="{{ false }}">
-                  <p style="font-size:18px;line-height:1.6;color:#3f362d;margin:0 0 13px;"><sc-for list="{{ av.p1Runs }}" as="r1" hint-placeholder-count="1"><sc-if value="{{ r1.isText }}" hint-placeholder-val="{{ true }}"><span>{{ r1.text }}</span></sc-if><sc-if value="{{ r1.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ r1.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ r1.text }}</a></sc-if><sc-if value="{{ r1.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ r1.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ r1.text }}</a></sc-if></sc-for></p>
-                  <p style="font-size:18px;line-height:1.6;color:#544a3e;margin:0 0 20px;"><sc-for list="{{ av.p2Runs }}" as="r2" hint-placeholder-count="1"><sc-if value="{{ r2.isText }}" hint-placeholder-val="{{ true }}"><span>{{ r2.text }}</span></sc-if><sc-if value="{{ r2.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ r2.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ r2.text }}</a></sc-if><sc-if value="{{ r2.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ r2.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ r2.text }}</a></sc-if></sc-for></p>
-                </sc-if>
-                <sc-if value="{{ avNoText }}" hint-placeholder-val="{{ true }}">
-                  <div style="border:1px dashed var(--acborder,rgba(194,106,18,.5));padding:36px 28px;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;line-height:2;margin:4px 0 22px;">◈ TEXTOS EM PREPARAÇÃO ◈<br>{{ av.name }}<br><span style="color:var(--acd,#c26a12);">envie o texto para eu montar a página</span></div>
-                </sc-if>
-                <sc-if value="{{ av.hasFull }}" hint-placeholder-val="{{ false }}">
-                  <button onClick="{{ openAReader }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:9px;background:var(--ac,#e2911c);border:1px solid var(--acd,#c26a12);color:#241a0c;font-family:'Cinzel',serif;letter-spacing:.14em;font-size:12px;text-transform:uppercase;font-weight:600;padding:11px 20px;border-radius:2px;cursor:pointer;margin:0 0 22px;transition:all .18s;" style-hover="background:#211a13;color:#f0d9a8;border-color:#211a13;">❦ Read full account</button>
-                </sc-if>
-
-                <sc-if value="{{ av.hasTraits }}" hint-placeholder-val="{{ false }}">
-                  <div style="font-family:'Cinzel',serif;letter-spacing:.22em;font-size:11px;color:var(--acd,#c26a12);text-transform:uppercase;margin-bottom:10px;">Traits</div>
-                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;">
-                    <sc-for list="{{ av.traits }}" as="trt" hint-placeholder-count="3">
-                      <span style="border:1px solid var(--acborder,rgba(194,106,18,.45));background:var(--acchip,rgba(226,145,28,.07));color:#6a4a25;font-size:15px;padding:5px 13px;border-radius:999px;">{{ trt }}</span>
-                    </sc-for>
+                <sc-if value="{{ av.artLight }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:relative;aspect-ratio:2/3;background:radial-gradient(58% 42% at 50% 46%, var(--acglow,rgba(226,145,28,.16)), rgba(255,255,255,0) 70%);">
+                    <img loading="lazy" src="{{ av.img }}" alt="{{ av.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top center;mix-blend-mode:multiply;">
                   </div>
                 </sc-if>
-
-                <div style="margin-top:auto;border-top:1px solid var(--acline,rgba(194,106,18,.28));padding-top:18px;">
-                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 28px;">
-                    <sc-for list="{{ av.stats }}" as="st" hint-placeholder-count="6">
-                      <div><div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;color:var(--acd,#c26a12);text-transform:uppercase;">{{ st.label }}</div><div style="font-size:16px;color:#2f271e;margin-top:3px;">{{ st.value }}</div></div>
-                    </sc-for>
+                <sc-if value="{{ av.artPending }}" hint-placeholder-val="{{ false }}">
+                  <div style="aspect-ratio:2/3;border:1px dashed var(--acborder,rgba(194,106,18,.5));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;line-height:2;padding:20px;">◈ ARTE PENDENTE ◈<br>{{ av.name }}<br><span style="color:var(--acd,#c26a12);word-break:break-all;">{{ av.slot }}</span></div>
+                </sc-if>
+                <div style="display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--acline,rgba(194,106,18,.22));">
+                  <img loading="lazy" src="{{ av.icon }}" alt="" style="width:54px;height:54px;object-fit:cover;border:1px solid var(--acborder,rgba(194,106,18,.5));flex:none;">
+                  <div>
+                    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.22em;color:var(--acd,#c26a12);text-transform:uppercase;">Heritages</div>
+                    <div style="font-size:16.5px;color:#2a2119;font-style:italic;margin-top:3px;line-height:1.35;">{{ av.heritageNames }}</div>
                   </div>
                 </div>
               </div>
             </div>
+            <div style="padding:46px 50px 46px;position:relative;min-width:0;">
+              <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;">{{ av.kindLabel }}</div>
+              <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:62px;line-height:.98;color:#211a13;margin:12px 0 6px;">{{ av.name }}</h2>
+              <div style="font-style:italic;font-size:20px;color:var(--acd,#b5620f);margin-bottom:14px;">{{ av.tagline }}</div>
+              <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:22px;"></div>
+              <dc-import name="EionBlocks" blocks="{{ av.intro }}" hint-size="100%,320px"></dc-import>
+              <sc-if value="{{ av.showSeal }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:10px 0 8px;padding:16px 20px;border:1px dashed var(--acborder,rgba(194,106,18,.5));background:var(--acchip,rgba(226,145,28,.07));">
+                  <div style="font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acd,#c26a12);margin-bottom:6px;">{{ av.sealLabel }}</div>
+                  <div style="font-size:16px;line-height:1.55;color:#3f362d;">{{ av.classification }}</div>
+                </div>
+              </sc-if>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px;margin-top:30px;align-items:start;">
+                <div>
+                  <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;color:var(--acd,#c26a12);text-transform:uppercase;margin-bottom:10px;">Lore</div>
+                  <div style="display:flex;flex-direction:column;border-top:1px solid var(--acline,rgba(194,106,18,.25));">
+                    <sc-for list="{{ av.loreLinks }}" as="ll" hint-placeholder-count="5">
+                      <button onClick="{{ ll.go }}" style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:transparent;border:0;border-bottom:1px solid var(--acline,rgba(194,106,18,.25));padding:10px 2px;cursor:pointer;text-align:left;font-family:'EB Garamond',serif;font-size:17.5px;color:#2f271e;" style-hover="color:var(--acd,#b5620f);"><span>{{ ll.title }}</span><span style="font-family:'Cinzel',serif;font-size:11px;color:var(--acd,#c26a12);">›</span></button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ av.isVersatile }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;color:var(--acd,#c26a12);text-transform:uppercase;margin:26px 0 10px;">Born into these ancestries</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;">
+                      <sc-for list="{{ av.mothers }}" as="mo" hint-placeholder-count="3">
+                        <button onClick="{{ mo.go }}" style="display:flex;flex-direction:column;padding:0;background:#ffffff;border:1px solid var(--acline,rgba(194,106,18,.3));cursor:pointer;text-align:left;transition:transform .16s;" style-hover="transform:translateY(-2px);">
+                          <div style="position:relative;aspect-ratio:2/3;width:100%;background:#0e0a07;overflow:hidden;"><img src="{{ mo.img }}" alt="{{ mo.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
+                          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.06em;color:#211a13;"><span>{{ mo.name }}</span><span style="color:var(--acd,#c26a12);">›</span></div>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ av.isAncestry }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
+                    <button onClick="{{ goTabHeritages }}" style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;font-size:12px;text-transform:uppercase;padding:11px 18px;border-radius:2px;cursor:pointer;background:var(--ac,#e2911c);border:1px solid var(--acd,#c26a12);color:#241a0c;" style-hover="background:#211a13;color:#f0d9a8;border-color:#211a13;">{{ av.heritagesBtn }}</button>
+                    <button onClick="{{ goTabFeats }}" style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;font-size:12px;text-transform:uppercase;padding:11px 18px;border-radius:2px;cursor:pointer;background:transparent;border:1px solid var(--acd,#c26a12);color:var(--acd,#b5620f);" style-hover="background:#211a13;color:#f0d9a8;border-color:#211a13;">{{ av.featsBtn }}</button>
+                  </div></sc-if>
+                </div>
+                <aside style="background:#fbf6ec;border:1px solid var(--acline,rgba(194,106,18,.3));border-top:3px solid var(--acd,#c26a12);padding:18px 20px 16px;">
+                  <div style="font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.22em;color:#211a13;text-transform:uppercase;margin-bottom:8px;">{{ av.rulesLabel }}</div>
+                  <sc-for list="{{ av.stats }}" as="st" hint-placeholder-count="6">
+                    <div style="border-bottom:1px solid rgba(194,106,18,.18);padding:8px 0;">
+                      <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acd,#c26a12);">{{ st.label }}</div>
+                      <div style="font-size:16px;line-height:1.45;color:#2f271e;margin-top:2px;"><sc-for list="{{ st.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></div>
+                      <sc-if value="{{ st.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:14.5px;line-height:1.45;color:#544a3e;font-style:italic;margin-top:4px;">{{ st.note }}</div></sc-if>
+                    </div>
+                  </sc-for>
+                  <div style="padding:10px 0 4px;">
+                    <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acd,#c26a12);margin-bottom:6px;">Traits</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                      <sc-for list="{{ av.traits }}" as="tr" hint-placeholder-count="2"><span style="{{ tr.st }}">{{ tr.label }}</span></sc-for>
+                    </div>
+                  </div>
+                  <sc-for list="{{ av.features }}" as="ft" hint-placeholder-count="0">
+                    <div style="border-top:1px solid rgba(194,106,18,.18);padding:10px 0 2px;margin-top:8px;">
+                      <div style="font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#211a13;margin-bottom:4px;">{{ ft.name }}</div>
+                      <dc-import name="EionBlocks" blocks="{{ ft.body }}" hint-size="100%,60px"></dc-import>
+                    </div>
+                  </sc-for>
+                </aside>
+              </div>
+            </div>
           </div>
+        </sc-if>
+
+        <!-- LORE -->
+        <sc-if value="{{ tabLore }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:240px minmax(0,1fr);background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 34px 100px rgba(20,12,4,.5);">
+            <nav style="border-right:1px solid var(--acline,rgba(194,106,18,.25));padding:40px 22px;">
+              <div style="position:sticky;top:24px;display:flex;flex-direction:column;gap:2px;">
+                <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.22em;color:var(--acd,#c26a12);text-transform:uppercase;margin-bottom:10px;">{{ av.name }} · Lore</div>
+                <sc-for list="{{ av.loreLinks }}" as="ll" hint-placeholder-count="5">
+                  <button onClick="{{ ll.scroll }}" style="background:transparent;border:0;border-left:2px solid var(--acline,rgba(194,106,18,.3));padding:7px 0 7px 12px;cursor:pointer;text-align:left;font-family:'EB Garamond',serif;font-size:16px;line-height:1.3;color:#3f362d;" style-hover="color:var(--acd,#b5620f);border-left-color:var(--acd,#c26a12);">{{ ll.title }}</button>
+                </sc-for>
+              </div>
+            </nav>
+            <div style="padding:48px 56px 56px;min-width:0;">
+              <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;">Chapter II · {{ av.name }}</div>
+              <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:46px;line-height:1;color:#211a13;margin:10px 0 18px;">The Account of the {{ av.name }}</h2>
+              <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:10px;"></div>
+              <sc-for list="{{ av.lore }}" as="ls" hint-placeholder-count="3">
+                <section ref="{{ ls.ref }}" style="margin-top:34px;display:flow-root;">
+                  <h3 style="font-family:'Cinzel',serif;font-weight:700;font-size:24px;letter-spacing:.04em;color:#211a13;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--acline,rgba(194,106,18,.3));">{{ ls.title }}</h3>
+                  <sc-for list="{{ ls.figs }}" as="fg" hint-placeholder-count="0">
+                    <figure style="{{ fg.figStyle }}"><div style="{{ fg.innerStyle }}"><img src="{{ fg.src }}" alt="" loading="lazy" style="{{ fg.imgStyle }}"></div></figure>
+                  </sc-for>
+                  <dc-import name="EionBlocks" blocks="{{ ls.body }}" hint-size="100%,200px"></dc-import>
+                </section>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- HERITAGES -->
+        <sc-if value="{{ tabHeritages }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:26px;">
+            <sc-if value="{{ av.hasHNote }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#fbf6ec;border:1px solid var(--acline,rgba(194,106,18,.3));border-top:3px solid var(--acd,#c26a12);padding:20px 26px 10px;">
+                <dc-import name="EionBlocks" blocks="{{ av.hNote }}" hint-size="100%,60px"></dc-import>
+              </div>
+            </sc-if>
+            <sc-for list="{{ av.heritages }}" as="h" hint-placeholder-count="3">
+              <article style="display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 26px 80px rgba(20,12,4,.45);">
+                <div style="position:relative;background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.25));padding:18px;">
+                  <sc-if value="{{ h.artDark }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid var(--acborder,rgba(194,106,18,.5));"><img src="{{ h.img }}" alt="{{ h.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
+                  </sc-if>
+                  <sc-if value="{{ h.artLight }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:relative;aspect-ratio:2/3;"><img src="{{ h.img }}" alt="{{ h.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top center;mix-blend-mode:multiply;"></div>
+                  </sc-if>
+                  <sc-if value="{{ h.artPending }}" hint-placeholder-val="{{ false }}">
+                    <div style="aspect-ratio:2/3;border:1px dashed var(--acborder,rgba(194,106,18,.5));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:11.5px;letter-spacing:.1em;line-height:2;padding:16px;">◈ ARTE PENDENTE ◈<br>{{ h.name }}<br><span style="color:var(--acd,#c26a12);word-break:break-all;">{{ h.slot }}</span></div>
+                  </sc-if>
+                </div>
+                <div style="padding:32px 40px 30px;min-width:0;">
+                  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+                    <img loading="lazy" src="{{ h.icon }}" alt="" style="width:58px;height:58px;object-fit:cover;border:1px solid var(--acborder,rgba(194,106,18,.5));flex:none;">
+                    <div>
+                      <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.24em;color:var(--acd,#c26a12);text-transform:uppercase;">{{ h.kicker }}</div>
+                      <h3 style="font-family:'Cinzel',serif;font-weight:700;font-size:32px;line-height:1.05;color:#211a13;margin:4px 0 0;">{{ h.name }}</h3>
+                    </div>
+                  </div>
+                  <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:16px;"></div>
+                  <dc-import name="EionBlocks" blocks="{{ h.body }}" hint-size="100%,160px"></dc-import>
+                  <sc-if value="{{ h.hasFeats }}" hint-placeholder-val="{{ false }}">
+                    <button onClick="{{ h.goFeats }}" style="margin-top:8px;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;font-size:11px;text-transform:uppercase;padding:9px 15px;border-radius:2px;cursor:pointer;background:transparent;border:1px solid var(--acd,#c26a12);color:var(--acd,#b5620f);" style-hover="background:#211a13;color:#f0d9a8;border-color:#211a13;">{{ h.featsLabel }}</button>
+                  </sc-if>
+                </div>
+              </article>
+            </sc-for>
+            <sc-for list="{{ av.versLinks }}" as="vl" hint-placeholder-count="0">
+              <article style="display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:#fdfaf4;border:1px dashed var(--acborder,rgba(194,106,18,.5));box-shadow:0 26px 80px rgba(20,12,4,.45);">
+                <div style="background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.25));padding:18px;">
+                  <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid var(--acborder,rgba(194,106,18,.5));"><img src="{{ vl.img }}" alt="{{ vl.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
+                </div>
+                <div style="padding:32px 40px 30px;min-width:0;">
+                  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+                    <img loading="lazy" src="{{ vl.icon }}" alt="" style="width:58px;height:58px;object-fit:cover;border:1px solid var(--acborder,rgba(194,106,18,.5));flex:none;">
+                    <div>
+                      <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.24em;color:var(--acd,#c26a12);text-transform:uppercase;">{{ vl.kicker }}</div>
+                      <h3 style="font-family:'Cinzel',serif;font-weight:700;font-size:32px;line-height:1.05;color:#211a13;margin:4px 0 0;">{{ vl.name }}</h3>
+                    </div>
+                  </div>
+                  <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:16px;"></div>
+                  <dc-import name="EionBlocks" blocks="{{ vl.body }}" hint-size="100%,100px"></dc-import>
+                  <button onClick="{{ vl.go }}" style="margin-top:8px;font-family:'Cinzel',serif;font-weight:600;letter-spacing:.14em;font-size:11px;text-transform:uppercase;padding:9px 15px;border-radius:2px;cursor:pointer;background:var(--ac,#e2911c);border:1px solid var(--acd,#c26a12);color:#241a0c;" style-hover="background:#211a13;color:#f0d9a8;border-color:#211a13;">Read the {{ vl.name }} heritage ›</button>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- FEATS -->
+        <sc-if value="{{ tabFeats }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 34px 100px rgba(20,12,4,.5);padding:40px 48px 48px;">
+            <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;">Chapter II · {{ av.name }}</div>
+            <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:44px;line-height:1;color:#211a13;margin:10px 0 18px;">{{ av.name }} Ancestry Feats</h2>
+            <sc-if value="{{ av.showSeal }}" hint-placeholder-val="{{ false }}">
+              <div style="margin:0 0 22px;padding:16px 20px;border:1px dashed var(--acborder,rgba(194,106,18,.5));background:var(--acchip,rgba(226,145,28,.07));">
+                <div style="font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acd,#c26a12);margin-bottom:6px;">{{ av.sealLabel }}</div>
+                <div style="font-size:16px;line-height:1.55;color:#3f362d;">{{ av.classification }}</div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ av.hasFeats }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--acline,rgba(194,106,18,.3));border-bottom:1px solid var(--acline,rgba(194,106,18,.3));margin-bottom:10px;">
+                <span style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7355;margin-right:6px;">Filter</span>
+                <sc-for list="{{ featFilters }}" as="ff" hint-placeholder-count="4">
+                  <button onClick="{{ ff.go }}" style="{{ ff.st }}">{{ ff.label }}</button>
+                </sc-for>
+              </div>
+              <sc-for list="{{ featGroups }}" as="fgp" hint-placeholder-count="2">
+                <div style="margin-top:26px;">
+                  <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                    <span style="font-family:'Cinzel',serif;font-weight:700;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#211a13;white-space:nowrap;">{{ fgp.label }}</span>
+                    <span style="flex:1;height:1px;background:linear-gradient(90deg,var(--acd,#c26a12),transparent);"></span>
+                  </div>
+                  <div style="column-count:2;column-gap:44px;">
+                    <sc-for list="{{ fgp.feats }}" as="f" hint-placeholder-count="4">
+                      <div style="break-inside:avoid;display:inline-block;width:100%;margin:0 0 24px;color:#2f271e;font-size:16px;line-height:1.5;">
+                        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--acd,#c26a12);padding-bottom:4px;margin-bottom:6px;">
+                          <span style="font-family:'Cinzel',serif;font-weight:700;font-size:16.5px;letter-spacing:.06em;text-transform:uppercase;color:#211a13;">{{ f.name }} <sc-for list="{{ f.glyphs }}" as="g" hint-placeholder-count="0"><span style="{{ g.st }}">{{ g.text }}</span></sc-for></span>
+                          <span style="font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#211a13;white-space:nowrap;">{{ f.levelLabel }}</span>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">
+                          <sc-for list="{{ f.traits }}" as="tr" hint-placeholder-count="1"><span style="{{ tr.st }}">{{ tr.label }}</span></sc-for>
+                        </div>
+                        <sc-for list="{{ f.entries }}" as="en" hint-placeholder-count="0">
+                          <div style="{{ en.st }}"><b style="font-weight:700;color:#211a13;">{{ en.label }}</b> <sc-for list="{{ en.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></div>
+                        </sc-for>
+                        <sc-if value="{{ f.hasEntries }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid rgba(194,106,18,.45);margin:7px 0 8px;"></div></sc-if>
+                        <dc-import name="EionBlocks" blocks="{{ f.body }}" hint-size="100%,80px"></dc-import>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-for list="{{ av.extraRules }}" as="xr" hint-placeholder-count="0">
+              <div style="margin-top:34px;padding-top:20px;border-top:2px solid var(--acd,#c26a12);">
+                <h3 style="font-family:'Cinzel',serif;font-weight:700;font-size:24px;color:#211a13;margin:0 0 12px;">{{ xr.title }}</h3>
+                <dc-import name="EionBlocks" blocks="{{ xr.body }}" hint-size="100%,120px"></dc-import>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== CHAPTER IV · HOME ===== -->
+  <sc-if value="{{ showCh4Home }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:1320px;margin:0 auto;padding:64px 48px 110px;">
+      <button onClick="{{ goChapters }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid rgba(194,106,18,.5);color:#e2911c;font-family:'Cinzel',serif;letter-spacing:.14em;font-size:11px;text-transform:uppercase;padding:9px 16px;border-radius:2px;cursor:pointer;transition:all .18s;margin-bottom:28px;" style-hover="background:#e2911c;color:#1a120a;">‹ Chapters</button>
+      <div style="display:flex;align-items:center;gap:22px;margin-bottom:14px;">
+        <img src="art/trovador-logo.webp" alt="O Trovador" style="width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 16px rgba(226,145,28,.4));">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="font-family:'Cinzel',serif;font-weight:700;font-size:30px;letter-spacing:.14em;color:#f2e6cf;line-height:1;">O TROVADOR</div>
+          <div style="font-family:'Cinzel',serif;letter-spacing:.32em;font-size:11px;color:#c26a12;text-transform:uppercase;">Impérios Despedaçados · Player Options</div>
+        </div>
+      </div>
+      <p style="font-size:20px;color:#a2937b;max-width:820px;margin:0 0 34px;font-style:italic;">Chapter IV — a new class, a druidic order, the spellcasting art of the Fae, and the spells and weapons the ancestries refer to.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;">
+        <sc-for list="{{ c4Cards }}" as="cc" hint-placeholder-count="5">
+          <div onClick="{{ cc.go }}" style="display:flex;flex-direction:column;cursor:pointer;background:#211a13;border:1px solid rgba(194,106,18,.3);border-top:3px solid #c26a12;box-shadow:0 20px 60px rgba(0,0,0,.42);transition:transform .16s, box-shadow .16s;overflow:hidden;" style-hover="transform:translateY(-3px);box-shadow:0 26px 70px rgba(0,0,0,.55);">
+            <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;">
+              <sc-if value="{{ cc.hasArt }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ cc.thumb }}" onError="{{ cc.onErr }}" alt="{{ cc.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;">
+              </sc-if>
+              <sc-if value="{{ cc.noArt }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 40%, rgba(226,145,28,.14), rgba(14,10,7,0) 72%);"></div>
+              </sc-if>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(14,10,7,0),rgba(14,10,7,.92) 78%);"></div>
+              <sc-if value="{{ cc.playtest }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;top:12px;right:12px;font-family:'Cinzel',serif;font-weight:700;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:4px 9px;background:#9c2f26;color:#fbf6ec;border:1px solid #6a4a25;">Playtest</span>
+              </sc-if>
+              <div style="position:absolute;left:14px;right:14px;bottom:12px;">
+                <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#e2911c;margin-bottom:4px;">{{ cc.kicker }}</div>
+                <div style="font-family:'Cinzel',serif;font-weight:700;font-size:22px;line-height:1.05;color:#f2e6cf;">{{ cc.name }}</div>
+              </div>
+            </div>
+            <div style="padding:12px 14px 14px;font-style:italic;font-size:14.5px;line-height:1.4;color:#a2937b;">{{ cc.blurb }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== CHAPTER IV · PAGE ===== -->
+  <sc-if value="{{ showCh4 }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;--ac:#e2911c;--acd:#c26a12;--acline:rgba(194,106,18,.3);--acborder:rgba(194,106,18,.5);--acchip:rgba(226,145,28,.09);--acglow:rgba(226,145,28,.16);">
+      <div style="max-width:1320px;margin:0 auto;padding:40px 40px 110px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px;">
+          <button onClick="{{ goCh4Home }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid rgba(194,106,18,.5);color:#e2911c;font-family:'Cinzel',serif;letter-spacing:.14em;font-size:11px;text-transform:uppercase;padding:9px 16px;border-radius:2px;cursor:pointer;transition:all .18s;" style-hover="background:#e2911c;color:#1a120a;">‹ Chapter IV</button>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="text-align:right;">
+              <div style="font-family:'Cinzel',serif;letter-spacing:.26em;font-size:11px;color:#8a7355;text-transform:uppercase;">Player Options</div>
+              <div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.1em;color:#e2911c;margin-top:3px;">{{ cv.name }}</div>
+            </div>
+            <img src="art/trovador-logo.webp" alt="O Trovador" style="width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 12px rgba(226,145,28,.35));">
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <sc-for list="{{ cv.tabs }}" as="tb" hint-placeholder-count="5">
+            <button onClick="{{ tb.go }}" style="{{ tb.st }}">{{ tb.label }}</button>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);background:#fdfaf4;border:1px solid rgba(194,106,18,.3);box-shadow:0 34px 100px rgba(20,12,4,.5);">
+          <div style="background:#ffffff;border-right:1px solid rgba(194,106,18,.28);padding:24px;">
+            <sc-if value="{{ cv.hasArt }}" hint-placeholder-val="{{ false }}">
+              <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid rgba(194,106,18,.5);box-shadow:0 18px 50px rgba(20,12,4,.35);">
+                <img loading="lazy" src="{{ cv.img }}" alt="{{ cv.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;">
+              </div>
+              <div style="font-style:italic;font-size:14px;color:#8f8371;text-align:center;margin-top:10px;line-height:1.4;">{{ cv.caption }}</div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:2px;margin-top:20px;max-height:70vh;overflow-y:auto;">
+              <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.22em;color:#c26a12;text-transform:uppercase;margin-bottom:8px;">Contents</div>
+              <sc-for list="{{ cv.nav }}" as="nv" hint-placeholder-count="6">
+                <sc-if value="{{ nv.showGroup }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;color:#8a7355;text-transform:uppercase;margin:12px 0 4px;">{{ nv.group }}</div>
+                </sc-if>
+                <button onClick="{{ nv.go }}" style="background:transparent;border:0;border-left:2px solid rgba(194,106,18,.3);padding:5px 0 5px 12px;cursor:pointer;text-align:left;font-family:'EB Garamond',serif;font-size:15.5px;line-height:1.3;color:#3f362d;" style-hover="color:#b5620f;border-left-color:#c26a12;">{{ nv.title }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="padding:46px 50px 56px;min-width:0;">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <span style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:#c26a12;text-transform:uppercase;">Chapter IV · {{ cv.kicker }}</span>
+              <sc-if value="{{ cv.playtest }}" hint-placeholder-val="{{ false }}">
+                <span style="font-family:'Cinzel',serif;font-weight:700;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;background:#9c2f26;color:#fbf6ec;border:1px solid #6a4a25;">Playtest</span>
+              </sc-if>
+            </div>
+            <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:58px;line-height:.98;color:#211a13;margin:12px 0 8px;">{{ cv.name }}</h2>
+            <sc-if value="{{ cv.hasTagline }}" hint-placeholder-val="{{ false }}">
+              <div style="font-style:italic;font-size:20px;color:#b5620f;margin-bottom:12px;">{{ cv.tagline }}</div>
+            </sc-if>
+            <div style="height:2px;width:100%;background:linear-gradient(90deg,#e2911c,transparent);margin-bottom:22px;"></div>
+            <sc-if value="{{ cv.hasIntro }}" hint-placeholder-val="{{ false }}">
+              <dc-import name="EionBlocks" blocks="{{ cv.intro }}" hint-size="100%,120px"></dc-import>
+            </sc-if>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:8px 0 10px;">
+              <sc-for list="{{ cv.boxes }}" as="bx" hint-placeholder-count="0">
+                <aside style="background:#fbf6ec;border:1px solid rgba(194,106,18,.3);border-top:3px solid #c26a12;padding:14px 18px;">
+                  <div style="font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#c26a12;">{{ bx.label }}</div>
+                  <div style="font-family:'Cinzel',serif;font-weight:700;font-size:18px;color:#211a13;margin:4px 0 6px;">{{ bx.value }}</div>
+                  <div style="font-size:15px;line-height:1.5;color:#3f362d;"><sc-for list="{{ bx.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></div>
+                </aside>
+              </sc-for>
+            </div>
+            <sc-for list="{{ cv.sections }}" as="cs" hint-placeholder-count="3">
+              <section ref="{{ cs.ref }}" style="margin-top:34px;display:flow-root;">
+                <sc-if value="{{ cs.showGroup }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3em;color:#c26a12;text-transform:uppercase;margin:16px 0 10px;">{{ cs.group }}</div>
+                </sc-if>
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(194,106,18,.3);padding-bottom:8px;margin-bottom:14px;">
+                  <h3 style="font-family:'Cinzel',serif;font-weight:700;font-size:26px;letter-spacing:.03em;color:#211a13;margin:0;">{{ cs.title }}</h3>
+                  <sc-if value="{{ cs.hasSub }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7355;white-space:nowrap;">{{ cs.sub }}</span>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ cs.hasFig }}" hint-placeholder-val="{{ false }}">
+                  <figure style="float:right;width:260px;margin:4px 0 18px 30px;">
+                    <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid rgba(194,106,18,.5);"><img src="{{ cs.figSrc }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
+                    <figcaption style="font-style:italic;font-size:13.5px;color:#8f8371;text-align:center;margin-top:8px;">{{ cs.figCaption }}</figcaption>
+                  </figure>
+                </sc-if>
+                <div style="{{ cs.bodyStyle }}">
+                  <dc-import name="EionBlocks" blocks="{{ cs.blocks }}" hint-size="100%,160px"></dc-import>
+                </div>
+              </section>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== CHAPTER II · SHARED LINEAGES ===== -->
+  <sc-if value="{{ showShared }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ sv.wrap }}">
+      <div style="max-width:1320px;margin:0 auto;padding:40px 40px 110px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px;">
+          <button onClick="{{ goAncestryHome }}" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--acborder,rgba(194,106,18,.5));color:var(--ac,#e2911c);font-family:'Cinzel',serif;letter-spacing:.14em;font-size:11px;text-transform:uppercase;padding:9px 16px;border-radius:2px;cursor:pointer;transition:all .18s;" style-hover="background:var(--ac,#e2911c);color:#1a120a;">‹ All Ancestries</button>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="text-align:right;">
+              <div style="font-family:'Cinzel',serif;letter-spacing:.26em;font-size:11px;color:#8a7355;text-transform:uppercase;">Ancestries of Eion</div>
+              <div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:.1em;color:var(--ac,#e2911c);margin-top:3px;">Shared Lineages</div>
+            </div>
+            <img src="art/trovador-logo.webp" alt="O Trovador" style="width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 12px rgba(226,145,28,.35));">
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <sc-for list="{{ sv.tabs }}" as="tb" hint-placeholder-count="2">
+            <button onClick="{{ tb.go }}" style="{{ tb.st }}">{{ tb.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 34px 100px rgba(20,12,4,.5);">
+          <div style="background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.28));padding:24px;">
+            <div style="position:sticky;top:24px;">
+              <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid var(--acborder,rgba(194,106,18,.5));box-shadow:0 18px 50px rgba(20,12,4,.35);">
+                <img loading="lazy" src="{{ sv.img }}" alt="{{ sv.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;">
+              </div>
+            </div>
+          </div>
+          <div style="padding:46px 50px 46px;min-width:0;">
+            <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;">Chapter II · Shared Lineages</div>
+            <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:58px;line-height:.98;color:#211a13;margin:12px 0 14px;">{{ sv.name }}</h2>
+            <div style="height:2px;width:100%;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:22px;"></div>
+            <dc-import name="EionBlocks" blocks="{{ sv.intro }}" hint-size="100%,80px"></dc-import>
+            <dc-import name="EionBlocks" blocks="{{ sv.body }}" hint-size="100%,160px"></dc-import>
+            <sc-for list="{{ sv.rules }}" as="xr" hint-placeholder-count="2">
+              <aside style="background:#fbf6ec;border:1px solid var(--acline,rgba(194,106,18,.3));border-top:3px solid var(--acd,#c26a12);padding:18px 22px 8px;margin-top:20px;">
+                <div style="font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#211a13;margin-bottom:8px;">{{ xr.title }}</div>
+                <dc-import name="EionBlocks" blocks="{{ xr.body }}" hint-size="100%,80px"></dc-import>
+              </aside>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 34px 100px rgba(20,12,4,.5);padding:40px 48px 48px;margin-top:26px;">
+          <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;">Shared Lineages · {{ sv.name }}</div>
+          <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:44px;line-height:1;color:#211a13;margin:10px 0 10px;">{{ sv.name }} Feats</h2>
+          <sc-for list="{{ sv.groups }}" as="fgp" hint-placeholder-count="2">
+            <div style="margin-top:26px;">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+                <span style="font-family:'Cinzel',serif;font-weight:700;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:#211a13;white-space:nowrap;">{{ fgp.label }}</span>
+                <span style="flex:1;height:1px;background:linear-gradient(90deg,var(--acd,#c26a12),transparent);"></span>
+              </div>
+              <div style="column-count:2;column-gap:44px;">
+                <sc-for list="{{ fgp.feats }}" as="f" hint-placeholder-count="4">
+                  <div style="break-inside:avoid;display:inline-block;width:100%;margin:0 0 24px;color:#2f271e;font-size:16px;line-height:1.5;">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--acd,#c26a12);padding-bottom:4px;margin-bottom:6px;">
+                      <span style="font-family:'Cinzel',serif;font-weight:700;font-size:16.5px;letter-spacing:.06em;text-transform:uppercase;color:#211a13;">{{ f.name }} <sc-for list="{{ f.glyphs }}" as="g" hint-placeholder-count="0"><span style="{{ g.st }}">{{ g.text }}</span></sc-for></span>
+                      <span style="font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#211a13;white-space:nowrap;">{{ f.levelLabel }}</span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">
+                      <sc-for list="{{ f.traits }}" as="tr" hint-placeholder-count="1"><span style="{{ tr.st }}">{{ tr.label }}</span></sc-for>
+                    </div>
+                    <sc-for list="{{ f.entries }}" as="en" hint-placeholder-count="0">
+                      <div style="{{ en.st }}"><b style="font-weight:700;color:#211a13;">{{ en.label }}</b> <sc-for list="{{ en.runs }}" as="r" hint-placeholder-count="1"><a href="{{ r.href }}" target="{{ r.target }}" onClick="{{ r.go }}" style="{{ r.st }}">{{ r.text }}</a></sc-for></div>
+                    </sc-for>
+                    <sc-if value="{{ f.hasEntries }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid rgba(194,106,18,.45);margin:7px 0 8px;"></div></sc-if>
+                    <dc-import name="EionBlocks" blocks="{{ f.body }}" hint-size="100%,80px"></dc-import>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
         </div>
       </div>
     </div>
@@ -511,8 +908,8 @@
               <div style="position:relative;border:1px solid var(--acborder,rgba(194,106,18,.5));padding:8px;background:#ffffff;">
                 <div style="position:relative;width:100%;height:420px;background:#ffffff;overflow:hidden;">
                   <div style="position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%, var(--acglow,rgba(226,145,28,.14)), rgba(255,255,255,0) 72%);"></div>
-                  <sc-if value="{{ d.hasArt }}" hint-placeholder-val="{{ true }}">
-                    <img src="{{ d.img2 }}" alt="{{ d.name }}" style="position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;object-fit:cover;mix-blend-mode:multiply;">
+                  <sc-if value="{{ d.hasArt }}" hint-placeholder-val="{{ false }}">
+                    <img loading="lazy" src="{{ d.img2 }}" alt="{{ d.name }}" style="position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:auto;object-fit:cover;mix-blend-mode:multiply;">
                   </sc-if>
                   <sc-if value="{{ noArt }}" hint-placeholder-val="{{ false }}">
                     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;line-height:2;padding:20px;">◈ SEGUNDA ARTE ◈<br>{{ d.name }}<br><span style="color:var(--acd,#c26a12);">envie a imagem</span></div>
@@ -654,114 +1051,10 @@
 </sc-if>
 
 
-<!-- ===== ANCESTRY FULL-TEXT READER ===== -->
-<sc-if value="{{ aReaderOpen }}" hint-placeholder-val="{{ false }}">
-  <div onClick="{{ closeAReader }}" style="{{ aReaderWrap }}">
-    <div onClick="{{ stop }}" style="width:min(940px,100%);background:#fbf6ec;border:1px solid var(--acborder,rgba(194,106,18,.5));box-shadow:0 50px 140px rgba(20,12,4,.6);position:relative;">
-      <div style="position:absolute;inset:14px;border:1px solid var(--acline,rgba(194,106,18,.24));pointer-events:none;"></div>
-      <button onClick="{{ closeAReader }}" style="position:absolute;top:26px;right:26px;z-index:2;width:42px;height:42px;background:var(--ac,#e2911c);border:1px solid var(--acd,#c26a12);color:#241a0c;font-size:20px;cursor:pointer;border-radius:2px;transition:all .18s;line-height:1;" style-hover="background:#211a13;color:#f0d9a8;">✕</button>
-
-      <div style="padding:52px 64px 60px;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><img src="art/trovador-logo.webp" style="width:36px;height:36px;object-fit:contain;"><span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.26em;color:var(--acd,#c26a12);text-transform:uppercase;">O Trovador · Codex</span></div>
-        <div style="font-family:'Cinzel',serif;letter-spacing:.34em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;">{{ av.headerLabel }}</div>
-        <h2 style="font-family:'Cinzel',serif;font-weight:700;font-size:52px;line-height:1;color:#211a13;margin:12px 0 8px;">{{ av.name }}</h2>
-        <div style="font-family:'EB Garamond',serif;font-style:italic;font-size:19px;color:var(--acd,#b5620f);margin-bottom:16px;">{{ av.tagline }}</div>
-        <div style="height:2px;background:linear-gradient(90deg,var(--ac,#e2911c),transparent);margin-bottom:28px;"></div>
-
-        <div style="font-size:18px;line-height:1.72;color:#3f362d;">
-          <sc-if value="{{ avNoArt }}" hint-placeholder-val="{{ false }}">
-            <div style="border:1px dashed var(--acborder,rgba(194,106,18,.5));float:right;width:300px;height:340px;margin:6px 0 18px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#a5825a;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.12em;line-height:2;padding:20px;">◈ ARTE EM PREPARAÇÃO ◈<br>{{ av.name }}<br><span style="color:var(--acd,#c26a12);">envie a imagem</span></div>
-          </sc-if>
-          <sc-for list="{{ av.fullSections }}" as="sec" hint-placeholder-count="3">
-            <div>
-              <sc-for list="{{ sec.figs }}" as="fg" hint-placeholder-count="1">
-                <div style="{{ fg.figStyle }}">
-                  <div style="position:relative;border:1px solid var(--acborder,rgba(194,106,18,.5));padding:7px;background:#ffffff;">
-                    <div style="{{ fg.innerStyle }}">
-                      <img src="{{ fg.src }}" alt="{{ av.name }}" style="{{ fg.imgStyle }}">
-                    </div>
-                    <div style="position:absolute;top:-7px;left:-7px;width:16px;height:16px;border-top:2px solid var(--acd,#c26a12);border-left:2px solid var(--acd,#c26a12);"></div>
-                    <div style="position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-top:2px solid var(--acd,#c26a12);border-right:2px solid var(--acd,#c26a12);"></div>
-                    <div style="position:absolute;bottom:-7px;left:-7px;width:16px;height:16px;border-bottom:2px solid var(--acd,#c26a12);border-left:2px solid var(--acd,#c26a12);"></div>
-                    <div style="position:absolute;bottom:-7px;right:-7px;width:16px;height:16px;border-bottom:2px solid var(--acd,#c26a12);border-right:2px solid var(--acd,#c26a12);"></div>
-                  </div>
-                </div>
-              </sc-for>
-              <sc-if value="{{ sec.hasTitle }}" hint-placeholder-val="{{ false }}">
-                <h3 style="font-family:'Cinzel',serif;font-weight:700;font-size:22px;color:var(--acd,#b5620f);margin:28px 0 12px;">{{ sec.title }}</h3>
-              </sc-if>
-              <sc-for list="{{ sec.paras }}" as="para" hint-placeholder-count="3"><p style="margin:0 0 16px;"><sc-for list="{{ para.runs }}" as="pr" hint-placeholder-count="1"><sc-if value="{{ pr.isText }}" hint-placeholder-val="{{ true }}"><span>{{ pr.text }}</span></sc-if><sc-if value="{{ pr.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ pr.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ pr.text }}</a></sc-if><sc-if value="{{ pr.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ pr.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ pr.text }}</a></sc-if></sc-for></p></sc-for>
-            </div>
-          </sc-for>
-          <div style="clear:both;"></div>
-
-          <sc-if value="{{ av.hasFeats }}" hint-placeholder-val="{{ false }}">
-            <div style="margin-top:20px;">
-              <div style="display:flex;align-items:center;gap:14px;margin:0 0 18px;">
-                <div style="font-family:'Cinzel',serif;letter-spacing:.22em;font-size:13px;color:var(--acd,#c26a12);text-transform:uppercase;white-space:nowrap;">{{ av.featsLabel }}</div>
-                <div style="height:1px;flex:1;background:linear-gradient(90deg,var(--acborder,rgba(194,106,18,.5)),transparent);"></div>
-              </div>
-              <sc-for list="{{ av.feats }}" as="ft" hint-placeholder-count="2">
-                <div style="border:1px solid var(--acline,rgba(194,106,18,.3));background:#fffdf8;margin-bottom:22px;box-shadow:0 10px 30px rgba(20,12,4,.09);">
-                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;background:var(--acd,#5a54a8);padding:10px 18px;">
-                    <div style="display:flex;align-items:baseline;gap:11px;">
-                      <span style="font-family:'Cinzel',serif;font-weight:700;font-size:19px;letter-spacing:.05em;color:#fdfaf4;text-transform:uppercase;">{{ ft.name }}</span>
-                      <span style="font-size:17px;color:#fdfaf4;letter-spacing:.06em;">{{ ft.glyph }}</span>
-                    </div>
-                    <span style="font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.08em;color:#fdfaf4;white-space:nowrap;text-transform:uppercase;">{{ ft.levelLabel }}</span>
-                  </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:5px;padding:12px 18px 0;">
-                    <sc-for list="{{ ft.traits }}" as="tg" hint-placeholder-count="1">
-                      <span style="background:#5d1f1f;border:1px solid #3e1212;color:#f5e9d8;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;">{{ tg }}</span>
-                    </sc-for>
-                  </div>
-                  <div style="padding:13px 18px 18px;font-size:16.5px;line-height:1.62;">
-                    <sc-for list="{{ ft.entries }}" as="en" hint-placeholder-count="1"><p style="margin:0 0 7px;"><b style="color:#211a13;">{{ en.label }}</b> <sc-for list="{{ en.runs }}" as="er" hint-placeholder-count="1"><sc-if value="{{ er.isText }}" hint-placeholder-val="{{ true }}"><span>{{ er.text }}</span></sc-if><sc-if value="{{ er.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ er.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ er.text }}</a></sc-if><sc-if value="{{ er.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ er.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ er.text }}</a></sc-if></sc-for></p></sc-for>
-                    <sc-if value="{{ ft.hasRule }}" hint-placeholder-val="{{ false }}"><div style="height:1px;background:var(--acline,rgba(194,106,18,.3));margin:11px 0 13px;"></div></sc-if>
-                    <sc-for list="{{ ft.body }}" as="bp" hint-placeholder-count="1"><p style="margin:0 0 10px;"><sc-for list="{{ bp.runs }}" as="br" hint-placeholder-count="1"><sc-if value="{{ br.isText }}" hint-placeholder-val="{{ true }}"><span>{{ br.text }}</span></sc-if><sc-if value="{{ br.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ br.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ br.text }}</a></sc-if><sc-if value="{{ br.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ br.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ br.text }}</a></sc-if></sc-for></p></sc-for>
-                    <sc-for list="{{ ft.subs }}" as="sb" hint-placeholder-count="1">
-                      <div style="border:1px solid var(--acline,rgba(194,106,18,.3));background:#fbf6ec;margin-top:14px;">
-                        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--acd,#5a54a8);padding:8px 15px;">
-                          <div style="display:flex;align-items:baseline;gap:9px;">
-                            <span style="font-family:'Cinzel',serif;font-weight:700;font-size:16px;letter-spacing:.05em;color:#fdfaf4;text-transform:uppercase;">{{ sb.name }}</span>
-                            <span style="font-size:15px;color:#fdfaf4;">{{ sb.glyph }}</span>
-                          </div>
-                          <span style="font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.08em;color:#fdfaf4;white-space:nowrap;text-transform:uppercase;">{{ sb.levelLabel }}</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;padding:10px 15px 0;">
-                          <sc-for list="{{ sb.traits }}" as="tg2" hint-placeholder-count="1">
-                            <span style="background:#5d1f1f;border:1px solid #3e1212;color:#f5e9d8;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;">{{ tg2 }}</span>
-                          </sc-for>
-                        </div>
-                        <div style="padding:11px 15px 15px;font-size:16px;line-height:1.6;">
-                          <sc-for list="{{ sb.entries }}" as="en2" hint-placeholder-count="1"><p style="margin:0 0 7px;"><b style="color:#211a13;">{{ en2.label }}</b> <sc-for list="{{ en2.runs }}" as="er2" hint-placeholder-count="1"><sc-if value="{{ er2.isText }}" hint-placeholder-val="{{ true }}"><span>{{ er2.text }}</span></sc-if><sc-if value="{{ er2.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ er2.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ er2.text }}</a></sc-if><sc-if value="{{ er2.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ er2.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ er2.text }}</a></sc-if></sc-for></p></sc-for>
-                          <sc-if value="{{ sb.hasRule }}" hint-placeholder-val="{{ false }}"><div style="height:1px;background:var(--acline,rgba(194,106,18,.3));margin:10px 0 12px;"></div></sc-if>
-                          <sc-for list="{{ sb.body }}" as="bp2" hint-placeholder-count="1"><p style="margin:0 0 8px;"><sc-for list="{{ bp2.runs }}" as="br2" hint-placeholder-count="1"><sc-if value="{{ br2.isText }}" hint-placeholder-val="{{ true }}"><span>{{ br2.text }}</span></sc-if><sc-if value="{{ br2.isDeity }}" hint-placeholder-val="{{ false }}"><a onClick="{{ br2.go }}" style="color:var(--acd,#b5620f);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">{{ br2.text }}</a></sc-if><sc-if value="{{ br2.isSpell }}" hint-placeholder-val="{{ false }}"><a href="{{ br2.href }}" target="_blank" style="color:var(--acd,#b5620f);font-style:italic;text-decoration:underline;text-underline-offset:3px;">{{ br2.text }}</a></sc-if></sc-for></p></sc-for>
-                        </div>
-                      </div>
-                    </sc-for>
-                  </div>
-                </div>
-              </sc-for>
-            </div>
-          </sc-if>
-        </div>
-
-        <div style="margin-top:28px;border-top:1px solid var(--acline,rgba(194,106,18,.32));padding-top:24px;">
-          <div style="font-family:'Cinzel',serif;letter-spacing:.22em;font-size:12px;color:var(--acd,#c26a12);text-transform:uppercase;margin-bottom:16px;">Mechanics</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px 44px;font-size:16px;">
-            <sc-for list="{{ av.stats }}" as="st2" hint-placeholder-count="6">
-              <div style="display:flex;justify-content:space-between;border-bottom:1px dotted var(--acline,rgba(194,106,18,.3));padding-bottom:8px;"><span style="color:#8f8371;">{{ st2.label }}</span><span style="color:#2f271e;">{{ st2.value }}</span></div>
-            </sc-for>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</sc-if></x-dc>
+</x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1340,&quot;height&quot;:1160},&quot;youtubeId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;3t3z6sKmRCc&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Module I · Trovador Shapeshift&quot;}}">
 class Component extends DCLogic {
-  state = { view: "chapters", pi: 0, di: 0, ai: 0, hi: 0, formIndex: 0, readerOpen: false, aReaderOpen: false, loreOpen: false, loreTab: "origin", ready: false, lang: "pt", copied: false };
+  state = { view: "chapters", pi: 0, di: 0, ai: 0, hi: 0, formIndex: 0, readerOpen: false, aReaderOpen: false, loreOpen: false, loreTab: "origin", ready: false, lang: "pt", copied: false, aTab: "overview", gf: "all", ff: "all" };
 
   toolsStrings() {
     const em = { fontWeight: 600, color: "#f0e6d1" };
@@ -788,7 +1081,7 @@ class Component extends DCLogic {
         { ic: "Revers\u00e3o", h: "Autom\u00e1tica e em rede", p: "O efeito tem prioridade sobre a armadura; troca via GM com socketlib." }
       ],
       installEyebrow: "Instalar no Foundry",
-      version: "v1.2.0 \u00b7 Foundry v13+ (verificado v14)",
+      version: "v1.1.0 \u00b7 Foundry v13+ (verificado v14)",
       manifestLabel: "Instalar por manifest",
       copyLabel: "Copiar",
       copiedLabel: "Copiado!",
@@ -835,7 +1128,7 @@ class Component extends DCLogic {
         { ic: "Reversion", h: "Automatic and networked", p: "Effects take priority over armor; swaps run through the GM via socketlib." }
       ],
       installEyebrow: "Install in Foundry",
-      version: "v1.2.0 \u00b7 Foundry v13+ (verified on v14)",
+      version: "v1.1.0 \u00b7 Foundry v13+ (verified on v14)",
       manifestLabel: "Install by manifest",
       copyLabel: "Copy",
       copiedLabel: "Copied!",
@@ -860,7 +1153,25 @@ class Component extends DCLogic {
       rights: "\u00a9 O Trovador \u2014 All rights reserved",
       footNote: "Built for Pathfinder 2e tables on Foundry VTT"
     };
-    return this.state.lang === "en" ? E : P;
+    const base = this.state.lang === "en" ? E : P;
+    const MD = window.TROVADOR_MODULES && window.TROVADOR_MODULES.modules;
+    const m = MD && MD[Math.min(this.state.mi || 0, MD.length - 1)];
+    if (!m) return Object.assign({ name: "Trovador Shapeshift", titleB: "Shapeshift", manifest: "https://github.com/AStormeye/trovador-shapeshift/releases/latest/download/module.json", downloadHref: "https://github.com/AStormeye/trovador-shapeshift/releases/latest", hasCover: false, cover: "" }, base);
+    const L = (this.state.lang === "en" ? m.en : m.pt) || m.en || {};
+    const en = this.state.lang === "en";
+    const segs = []; const rx = /\*\*(.+?)\*\*/g; let last = 0, mm; const lead = L.lead || "";
+    while ((mm = rx.exec(lead))) { if (mm.index > last) segs.push({ text: lead.slice(last, mm.index) }); segs.push({ text: mm[1], style: em }); last = rx.lastIndex; }
+    if (last < lead.length) segs.push({ text: lead.slice(last) });
+    const fv = ((L.reqs || []).find(r => r.b === "Foundry") || {}).text;
+    return Object.assign({}, base, {
+      name: m.name, titleB: m.name.replace(/^Trovador\s+/, ""),
+      kicker: L.kicker || base.kicker, tagline: L.tagline || "", lead: segs, cards: L.cards || [], reqs: L.reqs || [],
+      version: "v" + m.version + (fv ? " · Foundry " + fv : ""),
+      manifest: m.manifest, downloadHref: m.repo + "/releases/latest",
+      links: [{ label: en ? "Changelog" : "Hist\u00f3rico", href: m.changelog }, { label: en ? "Repository" : "Reposit\u00f3rio", href: m.repo }, { label: en ? "Report a bug" : "Reportar bug", href: m.issues }].filter(l => l.href),
+      hasCover: !!(m.art && m.art.cover), cover: (m.art && m.art.cover) || "",
+      coverStyle: { width: "100%", aspectRatio: "16/9", margin: "0 0 22px", border: "1px solid rgba(106,79,196,.3)", background: "#0e0a07 url('" + ((m.art && m.art.cover) || "") + "') center/cover no-repeat" }, youtubeId: m.youtubeId
+    });
   }
 
   componentDidMount() {
@@ -955,6 +1266,172 @@ class Component extends DCLogic {
     else if (s.indexOf("armistice") > -1 || s.indexOf("truce") > -1) { bg = "rgba(180,140,30,.14)"; fg = "#8a6a12"; bd = "rgba(180,140,30,.4)"; }
     return "font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap;background:" + bg + ";color:" + fg + ";border:1px solid " + bd + ";";
   }
+
+
+  actGlyphs(action) {
+    const G = { "1": "1", "2": "2", "3": "3", "free": "4", "reaction": "5" };
+    const st = { fontFamily: "Pathfinder2eActions", fontSize: "1.2em", lineHeight: "1", color: "#211a13", textTransform: "none", letterSpacing: "0", fontWeight: 400 };
+    if (!action) return [];
+    if (action === "1-2") return [{ text: "1", st }, { text: " to ", st: { fontSize: ".8em", textTransform: "none", letterSpacing: "0" } }, { text: "2", st }];
+    return G[action] ? [{ text: G[action], st }] : [];
+  }
+  deityRuns(text, seen) {
+    const defs = (this._linkDefs || []).filter(d => d.type === "deity");
+    const out = []; let rest = text; let guard = 0;
+    while (rest && guard++ < 200) {
+      let best = null;
+      for (const d of defs) { if (seen.has(d.key)) continue; const m = rest.match(d.rx); if (m && (!best || m.index < best.index)) best = { index: m.index, len: m[0].length, txt: m[0], d }; }
+      if (!best) break;
+      if (best.index > 0) out.push({ text: rest.slice(0, best.index) });
+      seen.add(best.d.key);
+      out.push({ text: best.txt, go: best.d.go, st: { color: "var(--acd,#b5620f)", fontWeight: 600, cursor: "pointer", textDecoration: "underline", textUnderlineOffset: "3px" } });
+      rest = rest.slice(best.index + best.len);
+    }
+    if (rest) out.push({ text: rest });
+    return out;
+  }
+  inl(text, ctx) {
+    const s = String(text == null ? "" : text);
+    const out = [];
+    const GL = { "one-action": "1", "two-actions": "2", "three-actions": "3", "free-action": "4", "reaction": "5" };
+    const glyphSt = { fontFamily: "Pathfinder2eActions", fontSize: "1.15em", lineHeight: "1", color: "#211a13", fontStyle: "normal" };
+    const rx = /\*\*(.+?)\*\*|\*(.+?)\*|\[(one-action|two-actions|three-actions|free-action|reaction)\]/g;
+    let last = 0, m;
+    const plain = t => { if (!t) return; if (ctx && ctx.seen) this.deityRuns(t, ctx.seen).forEach(r => out.push(r)); else out.push({ text: t }); };
+    while ((m = rx.exec(s))) {
+      plain(s.slice(last, m.index));
+      if (m[1] != null) out.push({ text: m[1], st: { fontWeight: 700, color: "#211a13" } });
+      else if (m[2] != null) {
+        const nm = m[2];
+        if (ctx && ctx.rules) {
+          if (this._ch4Where && this._ch4Where[nm.toLowerCase()] != null) out.push({ text: nm, go: () => this.goCh4Entry(nm), st: { fontStyle: "italic", color: "var(--acd,#b5620f)", textDecoration: "underline", textUnderlineOffset: "3px", cursor: "pointer" } });
+          else out.push({ text: nm, href: "https://2e.aonprd.com/Search.aspx?q=" + encodeURIComponent(nm), target: "_blank", st: { fontStyle: "italic", color: "var(--acd,#b5620f)", textDecoration: "underline", textUnderlineOffset: "3px" } });
+        } else out.push({ text: nm, st: { fontStyle: "italic" } });
+      }
+      else out.push({ text: GL[m[3]], st: glyphSt });
+      last = rx.lastIndex;
+    }
+    plain(s.slice(last));
+    return out.length ? out : [{ text: "" }];
+  }
+  traitChip(t) {
+    const rare = /^(uncommon|rare|unique)$/i.test(t);
+    return { label: t, st: { display: "inline-block", background: rare ? "#b5620f" : "#9c2f26", color: "#fbf6ec", fontFamily: "'Cinzel',serif", fontSize: "10.5px", letterSpacing: ".08em", textTransform: "uppercase", padding: "2px 7px 1px", border: "1px solid #6a4a25", lineHeight: "1.5" } };
+  }
+  entryRows(entries, ctx) {
+    return (entries || []).map(e => {
+      const deg = /^(critical success|success|failure|critical failure)$/i.test(e.label || "");
+      return { label: e.label, runs: this.inl(e.text, ctx), st: deg ? { paddingLeft: "18px", textIndent: "-18px", margin: "3px 0" } : { margin: "2px 0" } };
+    });
+  }
+  rb(arr, ctx, fs) {
+    const pSt = { margin: "0 0 12px", fontSize: fs, lineHeight: "1.6", color: "#3f362d", textWrap: "pretty" };
+    const ulSt = { margin: "0 0 14px", paddingLeft: "22px", fontSize: fs, lineHeight: "1.55", color: "#3f362d" };
+    const base = { isP: false, isUl: false, isTable: false, isAbility: false, isQuote: false, isH: false };
+    return (arr || []).map(b0 => {
+      const b = typeof b0 === "string" ? { t: "p", text: b0 } : (b0 || {});
+      if (b.t === "ul") return Object.assign({}, base, { isUl: true, ulStyle: ulSt, items: (b.items || []).map(it => ({ runs: this.inl(it, ctx) })) });
+      if (b.t === "table") {
+        const rows = b.rows || [];
+        return Object.assign({}, base, { isTable: true, head: (rows[0] || []).map(c => ({ text: String(c).replace(/\*/g, "") })), rows: rows.slice(1).map((r, i) => ({ st: { background: i % 2 ? "rgba(226,145,28,.06)" : "transparent" }, cells: r.map(c => ({ runs: this.inl(c, ctx) })) })) });
+      }
+      if (b.t === "ability" || b.t === "stat") {
+        const lines = [];
+        (b.body || []).forEach(x => {
+          if (typeof x === "string") return lines.push({ runs: this.inl(x, ctx), st: { margin: "6px 0 0" } });
+          if (x.t === "ul") return (x.items || []).forEach(it => lines.push({ runs: this.inl("• " + it, ctx), st: { margin: "4px 0 0", paddingLeft: "16px", textIndent: "-12px" } }));
+          if (x.t === "h") return lines.push({ runs: this.inl("**" + String(x.text || "").replace(/\*/g, "") + "**", ctx), st: { margin: "10px 0 0" } });
+          if (x.t === "table") return (x.rows || []).forEach(r => lines.push({ runs: this.inl(r.join(" · "), ctx), st: { margin: "3px 0 0" } }));
+          lines.push({ runs: this.inl(x.text || "", ctx), st: { margin: "6px 0 0" } });
+        });
+        const lvl = b.kind ? (b.kind + (b.level != null && b.kind !== "Activity" ? " " + b.level : "")) : "";
+        return Object.assign({}, base, { isAbility: true, name: b.name, anchor: "ch4-" + this.slug(b.name), levelLabel: lvl, glyphs: this.actGlyphs(b.action), traits: (b.traits || []).map(t => this.traitChip(t)), entries: this.entryRows(b.entries, ctx), lines });
+      }
+      if (b.t === "quote") return Object.assign({}, base, { isQuote: true, lines: (b.lines || []).map(l => ({ runs: this.inl(l, ctx) })) });
+      if (b.t === "h") return Object.assign({}, base, { isH: true, text: String(b.text || "").replace(/\*/g, "") });
+      return Object.assign({}, base, { isP: true, pStyle: pSt, runs: this.inl(b.text, ctx) });
+    });
+  }
+  loadLore(id) {
+    this._loreReq = this._loreReq || {};
+    if (this._loreReq[id]) return;
+    this._loreReq[id] = true;
+    const sc = document.createElement("script");
+    sc.src = "data/lore/" + id + ".js";
+    sc.onload = () => this.forceUpdate();
+    sc.onerror = () => { this._loreReq[id] = false; };
+    document.head.appendChild(sc);
+  }
+  slug(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  normTitle(t) {
+    const parts = String(t || "").split(/\s+—\s+/);
+    let main = parts[0] || "";
+    if (main && main === main.toUpperCase()) main = main.toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase()).replace(/\b(The|Of|And|A|An|To|In|For)\b/g, (w, p, off) => off ? w.toLowerCase() : w);
+    return { main, sub: parts.slice(1).join(" — ") };
+  }
+  ch4Pages() {
+    if (this._ch4Pages) return this._ch4Pages;
+    const O = window.EION_OPTIONS;
+    if (!O) return [];
+    const where = {};
+    const reg = (blocks, pi) => (blocks || []).forEach(b => { if (b && (b.t === "stat" || b.t === "ability") && b.name) where[b.name.toLowerCase()] = pi; });
+    const sec = (title, blocks, extra) => { const n = this.normTitle(title); return Object.assign({ title: n.main, sub: n.sub, blocks: blocks || [] }, extra || {}); };
+    const pages = [];
+    const H = (O.classes || [])[0];
+    if (H) {
+      const S = [];
+      S.push(sec("Playing a Hieromancer", (H.roles || []).reduce((a, r) => a.concat([{ t: "h", text: r.h }, { t: "p", text: r.text }]), [])));
+      S.push(sec("Initial Proficiencies", (H.proficiencies || []).reduce((a, r) => a.concat([{ t: "h", text: r.h }, { t: "ul", items: r.items || [] }]), [])));
+      S.push(sec("Key Terms", (H.keyTerms || []).map(k => ({ t: "p", text: "**" + k.term + ":** " + k.text }))));
+      if (H.levelTable) S.push(sec("Hieromancer Advancement", [{ t: "table", rows: H.levelTable }]));
+      if (H.spellsPerDay) S.push(sec("Spells per Day", [{ t: "table", rows: H.spellsPerDay.rows }].concat(H.spellsPerDay.note ? [{ t: "p", text: H.spellsPerDay.note }] : [])));
+      (H.baseFeatures || []).forEach(f => S.push(sec(f.title + " — Class Feature " + (f.level || 1), f.body, { group: "Class Features" })));
+      ((H.features || {}).sections || []).forEach(s => {
+        if (!(s.items || []).length) return;
+        const x = sec(s.title, s.items, { group: "Class Features" });
+        const art = (H.art || {})[String(x.title || "").toLowerCase()];
+        if (art) x.fig = { src: art.img, caption: art.caption };
+        S.push(x);
+      });
+      ((H.feats || {}).sections || []).forEach(s => { if ((s.items || []).length) S.push(sec(s.title || "Class Feats", s.items, { group: "Class Feats", cols: !!s.title })); });
+      ((H.spells || {}).sections || []).forEach(s => { if ((s.items || []).length) S.push(sec(s.title || "Mandate Spells", s.items, { group: "Spells", cols: true })); });
+      ((H.archetype || {}).sections || []).forEach(s => { if ((s.items || []).length) S.push(sec(s.title || "Hieromancer Archetype", s.items, { group: "Archetype" })); });
+      pages.push({ id: "hieromancer", name: H.name, kicker: "Class", tagline: H.tagline, playtest: /playtest/i.test(H.status || ""), art: H.art && H.art.iconic, intro: H.opening,
+        boxes: [{ label: "Key Attribute", value: H.keyAttribute && H.keyAttribute.value, text: H.keyAttribute && H.keyAttribute.text }, { label: "Hit Points", value: H.hitPoints && H.hitPoints.value, text: H.hitPoints && H.hitPoints.text }].filter(b => b.value),
+        blurb: H.tagline, sections: S });
+    }
+    (O.options || []).forEach(o => {
+      const S = []; let intro = [];
+      (o.sections || []).forEach(s => { if (!s.title) intro = intro.concat(s.items || []); else S.push(sec(s.title, s.items, { cols: (s.items || []).every(i => i.t === "stat" || i.t === "h") })); });
+      const kick = this.normTitle(o.title).sub || (o.id === "scyvoss" ? "Fae Spellcasting" : "Player Option");
+      pages.push({ id: o.id, name: o.name, kicker: kick, tagline: "", playtest: /playtest/i.test(o.status || ""), art: o.art, intro, boxes: [], blurb: kick, sections: S });
+    });
+    const NS = O.newSpells || {};
+    pages.push({ id: "new-spells", name: "New Spells", kicker: "Spells", tagline: "", art: null, intro: [], boxes: [], blurb: (NS.cantrips || []).length + " cantrips · " + (NS.metal || []).length + " metal spells",
+      sections: [sec("Cantrips", NS.cantrips, { cols: true }), sec("Metal Spells", NS.metal, { cols: true })].filter(x => x.blocks.length) });
+    const EQ = O.equipment || {};
+    const wS = (EQ.weapons || []).map(wp => {
+      const ent = [["Price", wp.price], ["Damage", wp.damage], ["Bulk", wp.bulk], ["Hands", wp.hands], ["Range", wp.range], ["Reload", wp.reload], ["Category", wp.category], ["Group", wp.group], ["Access", wp.access]].filter(e => e[1] != null && e[1] !== "").map(e => ({ label: e[0], text: String(e[1]) }));
+      const body = [{ t: "p", text: wp.text || "" }].concat(wp.critSpec ? [{ t: "p", text: "**Critical Specialization:** " + wp.critSpec }] : []);
+      const st = { t: "stat", name: wp.name, kind: "Weapon", level: null, traits: [wp.rarity].concat(wp.extraTraits || [], wp.traits || []).filter(Boolean), entries: ent, body };
+      const wImg = wp.img || (wp.name === "Briarfang" ? "art/weapon-briarfang.webp" : "");
+      return sec(wp.name, [st], { group: "Weapons", fig: wImg ? { src: wImg, caption: "" } : null });
+    });
+    const tS = (EQ.traits || []).map(tr => sec(tr.name + " — Trait", [{ t: "p", text: tr.text }], { group: "Traits" }));
+    pages.push({ id: "equipment", name: "Equipment", kicker: "Weapons", tagline: "", art: (EQ.weapons || []).find(w => w.img) ? { img: (EQ.weapons || []).find(w => w.img).img } : null, intro: [], boxes: [], blurb: (EQ.weapons || []).length + " weapons · " + (EQ.traits || []).length + " trait", sections: tS.concat(wS) });
+    pages.forEach((p, pi) => p.sections.forEach(s => reg(s.blocks, pi)));
+    (EQ.weapons || []).forEach(wp => { where[wp.name.toLowerCase()] = pages.length - 1; });
+    this._ch4Where = where;
+    this._ch4Pages = pages;
+    return pages;
+  }
+  goCh4Entry(nm) {
+    const pi = (this._ch4Where || {})[String(nm).toLowerCase()];
+    if (pi == null) return;
+    this.setState({ view: "ch4", ci: pi }, () => setTimeout(() => { const el = document.getElementById("ch4-" + this.slug(nm)); if (el) this.scrollToEl(el); else window.scrollTo(0, 0); }, 200));
+  }
+  ordinal(n) { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  scrollToEl(el) { if (!el) return; const y = el.getBoundingClientRect().top + window.pageYOffset - 24; window.scrollTo({ top: y, behavior: "smooth" }); }
 
   renderVals() {
     const CD = window.CODEX_DATA;
@@ -1060,25 +1537,32 @@ class Component extends DCLogic {
     // ===== Chapters =====
     const chapterCards = [
       { numeral: "II", kicker: "Chapter II", title: "Ancestries of Eion",
-        blurb: "The peoples of Eion — five ancestries and the heritages born of them.",
-        count: AD.ancestries.length + " ancestries", accent: "#4f9a8c",
+        blurb: "The peoples of Eion — their ancestries, heritages, and ancestry feats.",
+        count: AD.ancestries.filter(a => !a.versatile).length + " ancestries", accent: "#4f9a8c",
         go: () => this.setState({ view: "ancestryHome" }) },
       { numeral: "III", kicker: "Chapter III", title: "Deities & Pantheons",
         blurb: "The pantheons of the Ninth World — the gods, their accounts, edicts, and devotee benefits.",
         count: pans.length + " pantheons", accent: "#e2911c",
-        go: () => this.setState({ view: "home" }) }
+        go: () => this.setState({ view: "home" }) },
+      { numeral: "IV", kicker: "Chapter IV", title: "Player Options",
+        blurb: "The Hieromancer class, the Fallow order, Scyvoss, new spells, and new weapons.",
+        count: (window.EION_OPTIONS ? 5 : 0) + " entries", accent: "#c26a12",
+        go: () => { this.setState({ view: "ch4Home" }); window.scrollTo(0, 0); } }
     ].map(ch => Object.assign({}, ch, {
       numStyle: "color:" + ch.accent + ";",
       cardStyle: Object.assign(this.gridCardStyle(ch.accent), { padding: "34px 36px 26px", minHeight: "330px" })
     }));
 
     // ===== Tools =====
-    const moduleCards = [
+    const MDs = (window.TROVADOR_MODULES && window.TROVADOR_MODULES.modules) || [];
+    const moduleCards = (MDs.length ? MDs.map((m, i) => ({ numeral: m.numeral, kicker: "Module " + m.numeral, title: m.name,
+        blurb: (m.en && m.en.tagline) || "", count: "Foundry VTT \u00b7 v" + m.version, accent: "#8b6fe0",
+        go: () => { this.setState({ view: "tools", mi: i }); window.scrollTo(0, 0); } })) : [
       { numeral: "I", kicker: "Module I", title: "Trovador Shapeshift",
         blurb: "Custom token forms for Pathfinder 2e \u2014 swap art and size manually, by effect, or by equipped armor.",
-        count: "Foundry VTT \u00b7 v1.2.0", accent: "#8b6fe0",
-        go: () => this.setState({ view: "tools" }) }
-    ].map(md => Object.assign({}, md, {
+        count: "Foundry VTT \u00b7 v1.1.0", accent: "#8b6fe0",
+        go: () => this.setState({ view: "tools", mi: 0 }) }
+    ]).map(md => Object.assign({}, md, {
       numStyle: "color:" + md.accent + ";",
       cardStyle: Object.assign(this.gridCardStyle(md.accent), { padding: "34px 36px 26px", minHeight: "330px" })
     }));
@@ -1090,125 +1574,243 @@ class Component extends DCLogic {
       padding: "8px 14px", cursor: "pointer", border: "none",
       background: on ? "#8b6fe0" : "transparent", color: on ? "#1a1226" : "#8b6fe0"
     });
-    const vid = (this.props.youtubeId || "3t3z6sKmRCc").trim();
+    const vid = ((s.mi || 0) === 0 ? (this.props.youtubeId || "3t3z6sKmRCc") : (t0.youtubeId || "")).trim();
     const vidId = vid.indexOf("/") >= 0 || vid.indexOf("=") >= 0
       ? (vid.split(/[?&]v=|youtu\.be\/|\/embed\/|\/shorts\//)[1] || "").split(/[?&#]/)[0]
       : vid;
 
     // ===== Chapter II · Ancestries =====
-    const ancestryCards = AD.ancestries.map((a2, idx) => {
+    this.ensureLinkDefs(CD);
+    const C4 = this.ch4Pages();
+    if (!this._ch4) {
+      const set = new Set(); const O = window.EION_OPTIONS || {};
+      const walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (o && typeof o === "object") { if (o.name) set.add(String(o.name).toLowerCase()); Object.keys(o).forEach(k => walk(o[k])); } };
+      walk([O.newSpells, O.equipment]); this._ch4 = set;
+    }
+    const ancs = AD.ancestries.filter(a => !a.versatile);
+    const vers = AD.ancestries.filter(a => a.versatile);
+    const isVers = s.view === "versatile" && vers.length > 0;
+    const chipBase = "font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:2px;cursor:pointer;transition:all .18s;";
+    const chipOn = c => chipBase + "background:" + c + ";border:1px solid " + c + ";color:#1a120a;font-weight:700;";
+    const chipOff = c => chipBase + "background:" + this.hexToRgba(c, .06) + ";border:1px solid " + this.hexToRgba(c, .32) + ";color:#c9b79a;font-weight:500;";
+    const hasTrait = (a, t) => (a.traits || []).indexOf(t) > -1;
+    const GF = [
+      { id: "all", label: "All", test: () => true },
+      { id: "feats", label: "Feats complete", test: a => a.featsStatus === "complete" },
+      { id: "abyssal", label: "Abyssal", test: a => hasTrait(a, "Abyssal") },
+      { id: "umbral", label: "Umbral", test: a => hasTrait(a, "Umbral") }
+    ];
+    const gfCur = GF.find(g => g.id === s.gf) || GF[0];
+    const gridFilters = GF.map(g => ({ label: g.label + " · " + ancs.filter(g.test).length, st: g.id === gfCur.id ? chipOn("#4f9a8c") : chipOff("#4f9a8c"), go: () => this.setState({ gf: g.id }) }));
+    const shown = ancs.map((a, idx) => ({ a, idx })).filter(x => gfCur.test(x.a));
+    const totalH = ancs.reduce((n, a) => n + (a.heritages || []).length, 0);
+    const totalF = ancs.reduce((n, a) => n + (a.feats || []).length, 0);
+    const gridSummary = ancs.length + " peoples · " + totalH + " heritages · " + totalF + " ancestry feats";
+    const ancestryCards = shown.map(({ a: a2, idx }) => {
       const hn = (a2.heritages || []).length;
+      const art = !!(a2.hasArt && a2.img);
+      const full = a2.img || "";
+      const thumb = full ? full.replace(/^art\//, "art/thumb/") : "";
+      const chip = a2.featsStatus === "complete" ? "Feats" : (a2.featsStatus === "partial" ? (a2.feats.length + " feat") : "In dev.");
+      const done = a2.featsStatus === "complete";
       return {
-        name: a2.name, type: "Ancestry", tagline: a2.tagline, blurb: a2.blurb,
-        hasArt: !!a2.hasArt,
-        img: a2.img,
-        artStyle: {
-          position: "absolute", right: "-24px", top: "-12px",
-          height: "calc(100% + 24px)", width: "60%",
-          objectFit: "cover", objectPosition: "top center",
-          opacity: ".15", pointerEvents: "none",
-          WebkitMaskImage: "linear-gradient(90deg, rgba(0,0,0,0), #000 48%)",
-          maskImage: "linear-gradient(90deg, rgba(0,0,0,0), #000 48%)"
-        },
-        countLabel: hn + (hn === 1 ? " heritage" : " heritages"),
-        typeStyleStr: "color:" + a2.accent + ";",
-        dotStyleStr: "background:" + a2.accent + ";box-shadow:0 0 10px " + this.hexToRgba(a2.accent, .8) + ";",
-        cardStyle: this.gridCardStyle(a2.accent),
-        go: () => this.setState({ view: "ancestry", ai: idx, hi: 0, aReaderOpen: false })
+        name: a2.name, tagline: a2.tagline, hasArt: art, pending: !art, thumb,
+        slot: (a2.heritages && a2.heritages[0] && a2.heritages[0].artSlot) || "",
+        onErr: e => { const im = e.currentTarget; if (im.dataset.fb) return; im.dataset.fb = "1"; im.src = full; },
+        icon: a2.icon,
+        iconStyle: { position: "absolute", top: "10px", left: "10px", width: "38px", height: "38px", objectFit: "cover", border: "1px solid " + this.hexToRgba(a2.accent, .7), boxShadow: "0 4px 14px rgba(0,0,0,.5)" },
+        pendStyle: { position: "absolute", inset: "10px", border: "1px dashed " + this.hexToRgba(a2.accentDeep, .8), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", color: "#a5825a", fontFamily: "'Courier New',monospace", fontSize: "10.5px", letterSpacing: ".08em", lineHeight: "1.9", padding: "10px", paddingBottom: "60px" },
+        countLabel: hn ? (hn + (hn === 1 ? " heritage" : " heritages")) : "Versatile heritage",
+        chip,
+        chipStyle: { fontFamily: "'Cinzel',serif", fontSize: "9.5px", letterSpacing: ".12em", textTransform: "uppercase", padding: "3px 8px", whiteSpace: "nowrap", border: "1px solid " + (done ? a2.accent : "#4a4038"), background: done ? this.hexToRgba(a2.accent, .16) : "transparent", color: done ? a2.accent : "#8f8371" },
+        cardStyle: { display: "flex", flexDirection: "column", cursor: "pointer", background: "#211a13", border: "1px solid " + this.hexToRgba(a2.accent, .3), borderTop: "3px solid " + a2.accent, boxShadow: "0 20px 60px rgba(0,0,0,.42)", transition: "transform .16s, box-shadow .16s", overflow: "hidden" },
+        go: () => { this.setState({ view: "ancestry", ai: idx, aTab: "overview", ff: "all" }); window.scrollTo(0, 0); }
       };
     });
 
-    const an = AD.ancestries[Math.min(s.ai, AD.ancestries.length - 1)];
+    const an = isVers ? vers[Math.min(s.vi || 0, vers.length - 1)] : ancs[Math.min(s.ai, ancs.length - 1)];
+    const singular = n => String(n || "").replace(/s$/, "");
+    const versFor = a => vers.filter(v => (v.heritagesNote || []).join(" ").match(new RegExp("\\b" + singular(a.name) + "s?\\b")));
+    const goVers = vi => { this.setState({ view: "versatile", vi, aTab: "overview" }); window.scrollTo(0, 0); };
+    const mothers = isVers ? ancs.filter(a => versFor(a).indexOf(an) > -1) : [];
     const aAccentWrap = Object.assign({ minHeight: "100vh" }, this.accentVars(an.accent, an.accentDeep));
-    const aReaderWrap = Object.assign({
-      position: "fixed", inset: "0", zIndex: "80",
-      background: "rgba(28,18,6,.66)", backdropFilter: "blur(4px)",
-      display: "flex", alignItems: "flex-start", justifyContent: "center",
-      padding: "52px 24px", overflowY: "auto"
-    }, this.accentVars(an.accent, an.accentDeep));
-
-    const aEntries = [{ kind: "ancestry", src: an }].concat((an.heritages || []).map(h => ({ kind: "heritage", src: h })));
-    const hIdx = Math.min(s.hi, aEntries.length - 1);
-    const aEntry = aEntries[hIdx];
-    const aSrc = aEntry.src;
-    const isHeritage = aEntry.kind === "heritage";
-    const aStats = (aSrc.stats && aSrc.stats.length ? aSrc.stats : an.stats) || [];
-    const aTraits = (aSrc.traits && aSrc.traits.length ? aSrc.traits : an.traits) || [];
-    const aHasArt = !!aSrc.hasArt;
-    const anySectionArt = (aSrc.fullSections || []).some(sec => sec.art && sec.art.length);
-    const aGalleryRaw = (!aHasArt || aSrc.noReaderArt) ? [] : ((aSrc.gallery && aSrc.gallery.length) ? aSrc.gallery : (anySectionArt ? [] : [{ src: aSrc.img2 || aSrc.img, dark: !!aSrc.imgDark }]));
-    this.ensureLinkDefs(CD);
-    const aSeen = new Set();
-    const aSeenMin = new Set();
-    let aSections = (aSrc.fullSections && aSrc.fullSections.length)
-      ? aSrc.fullSections.map(sec => ({ title: sec.title || "", hasTitle: !!sec.title, paras: sec.paras || [], art: sec.art || [] }))
-      : ((aSrc.fullParas && aSrc.fullParas.length) ? [{ title: "", hasTitle: false, paras: aSrc.fullParas }] : []);
-    // distribute gallery images across sections, floated on alternating sides
-    const figsAt = {};
-    aSections.forEach((sec, i) => { if (sec.art && sec.art.length) figsAt[i] = sec.art.slice(); });
-    if (aSections.length && aGalleryRaw.length) {
-      const S = aSections.length;
-      aGalleryRaw.forEach((g, gi) => {
-        const idx = Math.min(S - 1, Math.round(gi * S / aGalleryRaw.length));
-        (figsAt[idx] = figsAt[idx] || []).push(g);
-      });
+    const seen = new Set();
+    const ctxLore = { seen, rules: false };
+    const ctxRules = { seen, rules: true };
+    const hers = an.heritages || [];
+    if (an.loreLazy) {
+      const LZ = window.EION_LORE && window.EION_LORE[an.id];
+      if (LZ) { an.lore = LZ; an.loreLazy = false; }
+      else this.loadLore(an.id);
     }
-    let aFlip = false;
-    aSections = aSections.map((sec, i) => {
-      const figs = (figsAt[i] || []).map(g => {
-        const side = aFlip ? "left" : "right"; aFlip = !aFlip;
+    this._loreEls = this._loreEls || [];
+    const goTab = (t, after) => { this.setState({ aTab: t }, () => { if (after) setTimeout(after, 60); else if (this._aTop) this.scrollToEl(this._aTop); }); };
+    const loreLinks = (an.lore || []).map((l, i) => ({
+      title: l.title,
+      go: () => goTab("lore", () => this.scrollToEl(this._loreEls[i])),
+      scroll: () => this.scrollToEl(this._loreEls[i])
+    }));
+    const gal = (an.gallery && an.gallery.length) ? an.gallery : (an.img2 ? [{ src: an.img2, dark: !!an.imgDark }] : []);
+    const loreN = (an.lore || []).length;
+    const figsAt = {};
+    if (loreN) gal.forEach((g, gi) => { const k = Math.min(loreN - 1, Math.round(gi * loreN / gal.length)); (figsAt[k] = figsAt[k] || []).push(g); });
+    let flip = false;
+    const a_lore = (an.lore || []).map((l, i) => ({
+      title: l.title,
+      ref: el => { this._loreEls[i] = el; },
+      figs: (figsAt[i] || []).map(g => { const side = flip ? "left" : "right"; flip = !flip; return {
+        src: g.src,
+        figStyle: { float: side, width: "280px", margin: side === "right" ? "4px 0 18px 30px" : "4px 30px 18px 0" },
+        innerStyle: { position: "relative", width: "100%", aspectRatio: "2/3", background: g.dark ? "#0e0a07" : "#ffffff", overflow: "hidden", border: g.dark ? "1px solid var(--acborder,rgba(194,106,18,.5))" : "0" },
+        imgStyle: { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: g.dark ? "cover" : "contain", objectPosition: "top center", mixBlendMode: g.dark ? "normal" : "multiply" }
+      }; }),
+      body: this.rb(l.body, ctxLore, "17.5px")
+    }));
+    const statsRaw = an.stats || [];
+    const stats = statsRaw.map(st => ({
+      label: st.label, runs: this.inl(st.value, ctxRules),
+      hasNote: st.label === "Attribute Boosts" && !!an.boostsByHeritage,
+      note: st.label === "Attribute Boosts" && an.boostsByHeritage ? ("By heritage — " + an.boostsByHeritage) : ""
+    }));
+    const access = f => String(f.access || "");
+    const featCount = h => (an.feats || []).filter(f => access(f).indexOf(h.name) > -1).length;
+    const feats = an.feats || [];
+    const status = an.featsStatus;
+    const av = {
+      name: an.name, tagline: an.tagline, icon: an.icon,
+      isAncestry: !isVers, isVersatile: isVers,
+      kindLabel: isVers ? "Chapter II · Versatile Heritage" : "Chapter II · Ancestry",
+      rulesLabel: isVers ? "Heritage Rules" : "Ancestry Rules",
+      mothers: mothers.map(m => { const vi0 = ancs.indexOf(m); return { name: m.name, icon: m.icon, img: "art/zavra-" + this.slug(singular(m.name)) + "-born-1.webp", go: () => { this.setState({ view: "ancestry", ai: vi0, aTab: "heritages", ff: "all" }); window.scrollTo(0, 0); } }; }),
+      versLinks: isVers ? [] : versFor(an).map(v => ({
+        name: v.name, icon: v.icon, kicker: "Versatile Heritage · " + an.name,
+        img: "art/" + v.id + "-" + this.slug(singular(an.name)) + "-born-1.webp",
+        body: this.rb([{ t: "p", text: v.classification || "" }].concat(v.heritagesNote || []), ctxRules, "16.5px"),
+        go: () => goVers(vers.indexOf(v))
+      })),
+      img: an.img, slot: (hers[0] && hers[0].artSlot) || "",
+      artDark: !!(an.hasArt && an.img && an.imgDark), artLight: !!(an.hasArt && an.img && !an.imgDark), artPending: !(an.hasArt && an.img),
+      heritageNames: hers.length ? hers.map(h => h.name).join(" · ") : "Versatile heritage",
+      intro: this.rb(an.intro, ctxLore, "18px"),
+      showSeal: status !== "complete",
+      sealLabel: status === "partial" ? "Ancestry feats in development · " + feats.length + " available" : "Ancestry feats in development",
+      classification: an.classification || "",
+      loreLinks, lore: a_lore,
+      stats, traits: (an.traits || []).map(t => this.traitChip(t)),
+      features: (an.features || []).filter(f => f.name !== "Traits").map(f => ({ name: f.name, body: this.rb(f.body, ctxRules, "15.5px") })),
+      heritagesBtn: "Heritages · " + hers.length,
+      featsBtn: "Ancestry Feats · " + feats.length,
+      hasHNote: (an.heritagesNote || []).length > 0,
+      hNote: this.rb(an.heritagesNote, ctxRules, "16.5px"),
+      heritages: hers.map(h => {
+        const n = featCount(h);
         return {
-          src: g.src,
-          figStyle: { float: side, width: "300px", margin: side === "right" ? "6px 0 20px 30px" : "6px 30px 20px 0", clear: side },
-          innerStyle: { position: "relative", width: "100%", height: "400px", background: g.dark ? "#0e0a07" : "#ffffff", overflow: "hidden" },
-          imgStyle: g.dark
-            ? { position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }
-            : { position: "absolute", top: "0", left: "50%", transform: "translateX(-50%)", height: "100%", width: "auto", objectFit: "cover", mixBlendMode: "multiply" }
+          name: h.name, icon: h.icon, img: h.img, slot: h.artSlot || "",
+          kicker: "Heritage · " + an.name,
+          artDark: !!(h.hasArt && h.img && h.imgDark), artLight: !!(h.hasArt && h.img && !h.imgDark), artPending: !(h.hasArt && h.img),
+          body: this.rb(h.body, ctxRules, "16.5px"),
+          hasFeats: n > 0, featsLabel: n + " " + h.name + " feat" + (n === 1 ? "" : "s") + " ›",
+          goFeats: () => { this.setState({ aTab: "feats", ff: h.name }, () => this._aTop && this.scrollToEl(this._aTop)); }
+        };
+      }),
+      hasFeats: feats.length > 0,
+      extraRules: (an.extraRules || []).map(x => ({ title: x.title, body: this.rb(x.body, ctxRules, "16px") }))
+    };
+    const FF = [{ id: "all", label: "All · " + feats.length, test: () => true }, { id: "any", label: "Any heritage · " + feats.filter(f => !access(f)).length, test: f => !access(f) }]
+      .concat(hers.filter(h => featCount(h) > 0).map(h => ({ id: h.name, label: h.name + " · " + featCount(h), test: f => access(f).indexOf(h.name) > -1 })));
+    const ffCur = FF.find(x => x.id === s.ff) || FF[0];
+    const featFilters = FF.map(x => ({ label: x.label, st: x.id === ffCur.id ? chipOn(an.accentDeep) : "font-family:'Cinzel',serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:2px;cursor:pointer;background:transparent;border:1px solid " + this.hexToRgba(an.accentDeep, .45) + ";color:#544a3e;", go: () => this.setState({ ff: x.id }) }));
+    const levels = {};
+    feats.filter(ffCur.test).forEach(f => { (levels[f.level] = levels[f.level] || []).push(f); });
+    const featGroups = Object.keys(levels).map(Number).sort((a, b) => a - b).map(lv => ({
+      label: this.ordinal(lv) + " Level",
+      feats: levels[lv].map(f => {
+        const entries = this.entryRows(f.entries, ctxRules).concat((f.special || []).map(sp => ({ label: "Special", runs: this.inl(typeof sp === "string" ? sp : sp.text, ctxRules), st: { margin: "2px 0" } })));
+        return { name: f.name, glyphs: this.actGlyphs(f.action), levelLabel: "Feat " + f.level, traits: (f.traits || []).map(t => this.traitChip(t)), entries, hasEntries: entries.length > 0, body: this.rb(f.body, ctxRules, "16px") };
+      })
+    }));
+    const tabBase = "font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:2px;cursor:pointer;transition:all .18s;";
+    const TABS = isVers ? [["overview", "Overview"], ["lore", "Lore"]] : [["overview", "Overview"], ["lore", "Lore"], ["heritages", "Heritages (" + hers.length + ")"], ["feats", "Ancestry Feats (" + feats.length + ")"]];
+    const curTab = s.aTab || "overview";
+    const aTabs = TABS.map(([id, label]) => ({ label, st: tabBase + (id === curTab ? "background:" + an.accent + ";border:1px solid " + an.accent + ";color:#1a120a;font-weight:700;" : "background:" + this.hexToRgba(an.accent, .06) + ";border:1px solid " + this.hexToRgba(an.accent, .32) + ";color:#c9b79a;font-weight:500;"), go: () => goTab(id) }));
+    const aCounter = this.pad(Math.min(s.ai, ancs.length - 1) + 1) + " / " + this.pad(ancs.length);
+    const stepA = d => { const n = ancs.length; this.setState(st => ({ ai: (st.ai + d + n) % n, aTab: "overview", ff: "all" })); window.scrollTo(0, 0); };
+
+    const SH = AD.shared || { lineages: [] };
+    const shLin = SH.lineages || [];
+    const sharedCount = shLin.reduce((n, l) => n + (l.feats || []).length, 0) + " feats";
+    let sv = null;
+    if (s.view === "shared" && shLin.length) {
+      const li = Math.min(s.li || 0, shLin.length - 1);
+      const L = shLin[li];
+      const src = { abyssal: ancs.find(a => a.id === "ahrimani"), umbral: ancs.find(a => a.id === "asura") };
+      const acc = (src[L.id] || an).accent, accD = (src[L.id] || an).accentDeep;
+      const sctx = { seen: new Set(), rules: true };
+      const lv = {};
+      (L.feats || []).forEach(f => { (lv[f.level] = lv[f.level] || []).push(f); });
+      sv = {
+        name: L.name,
+        wrap: Object.assign({ minHeight: "100vh" }, this.accentVars(acc, accD)),
+        img: (SH.art || {})[L.id] || "",
+        intro: this.rb(SH.intro, { seen: sctx.seen, rules: false }, "18px"),
+        body: this.rb(L.body, sctx, "17px"),
+        rules: (L.rules || []).map(x => ({ title: x.title, body: this.rb(x.body, sctx, "16px") })),
+        tabs: shLin.map((l, i) => {
+          const s2 = src[l.id] || an;
+          return { label: l.name + " · " + (l.feats || []).length, st: tabBase + (i === li ? "background:" + s2.accent + ";border:1px solid " + s2.accent + ";color:#1a120a;font-weight:700;" : "background:" + this.hexToRgba(s2.accent, .06) + ";border:1px solid " + this.hexToRgba(s2.accent, .32) + ";color:#c9b79a;font-weight:500;"), go: () => { this.setState({ li: i }); window.scrollTo(0, 0); } };
+        }),
+        groups: Object.keys(lv).map(Number).sort((a, b) => a - b).map(n => ({
+          label: this.ordinal(n) + " Level",
+          feats: lv[n].map(f => {
+            const entries = this.entryRows(f.entries, sctx).concat((f.special || []).map(sp => ({ label: "Special", runs: this.inl(typeof sp === "string" ? sp : sp.text, sctx), st: { margin: "2px 0" } })));
+            return { name: f.name, glyphs: this.actGlyphs(f.action), levelLabel: "Feat " + f.level, traits: (f.traits || []).map(t => this.traitChip(t)), entries, hasEntries: entries.length > 0, body: this.rb(f.body, sctx, "16px") };
+          })
+        }))
+      };
+    }
+
+    const c4Cards = C4.map((pg, i) => ({
+      name: pg.name, kicker: pg.kicker, blurb: pg.blurb, playtest: !!pg.playtest,
+      hasArt: !!(pg.art && pg.art.img), noArt: !(pg.art && pg.art.img),
+      thumb: pg.art && pg.art.img ? pg.art.img.replace(/^art\//, "art/thumb/") : "",
+      onErr: e => { const im = e.currentTarget; if (im.dataset.fb) return; im.dataset.fb = "1"; im.src = pg.art.img; },
+      go: () => { this.setState({ view: "ch4", ci: i }); window.scrollTo(0, 0); }
+    }));
+    let cv = {};
+    if (s.view === "ch4" && C4.length) {
+      const ci = Math.min(s.ci || 0, C4.length - 1);
+      const pg = C4[ci];
+      const cctx = { seen: new Set(), rules: true };
+      this._c4Els = [];
+      let lastGroup = null;
+      const secs = pg.sections.map((x, i) => {
+        const showGroup = !!x.group && x.group !== lastGroup; lastGroup = x.group || lastGroup;
+        return {
+          title: x.title, sub: x.sub, hasSub: !!x.sub, group: x.group || "", showGroup,
+          ref: el => { this._c4Els[i] = el; },
+          hasFig: !!(x.fig && x.fig.src), figSrc: x.fig ? x.fig.src : "", figCaption: x.fig ? (x.fig.caption || "") : "",
+          bodyStyle: x.cols ? { columnCount: 2, columnGap: "40px" } : {},
+          blocks: this.rb(x.blocks, cctx, "16.5px")
         };
       });
-      return Object.assign({}, sec, { figs, paras: (sec.paras || []).map(p => ({ runs: this.linkRuns(p, aSeen) })) });
-    });
-    const glyphMap = { "1": "◆", "2": "◆◆", "3": "◆◆◆", "free": "◇", "reaction": "↺" };
-    const mapFeat = f => ({
-      name: f.name,
-      glyph: glyphMap[f.action] || "",
-      levelLabel: f.levelLabel || (f.level ? ("Feat " + f.level) : ""),
-      traits: f.traits || [],
-      entries: (f.entries || []).map(e => ({ label: e.label, runs: this.linkRuns(e.text, aSeen) })),
-      hasRule: !!(f.entries && f.entries.length && f.body && f.body.length),
-      body: (f.body || []).map(p => ({ runs: this.linkRuns(p, aSeen) })),
-      subs: (f.subs || []).map(sf => mapFeat(sf))
-    });
-    const aFeats = (aSrc.feats || []).map(mapFeat);
-    const av = {
-      name: aSrc.name,
-      headerLabel: isHeritage ? ("Chapter II · " + an.name + " · Heritage") : "Chapter II · Ancestries of Eion",
-      tagline: aSrc.tagline || "",
-      img: aSrc.img, img2: aSrc.img2 || aSrc.img,
-      hasArt: aHasArt, imgDark: !!aSrc.imgDark,
-      feats: aFeats, hasFeats: aFeats.length > 0,
-      p1: aSrc.p1 || "", p2: aSrc.p2 || "",
-      p1Runs: this.linkRuns(aSrc.p1 || "", aSeenMin),
-      p2Runs: this.linkRuns(aSrc.p2 || "", aSeenMin),
-      featsLabel: aSrc.featsLabel || "Ancestry Feats",
-      hasText: !!aSrc.p1,
-      fullSections: aSections,
-      hasFull: aSections.length > 0,
-      stats: aStats, traits: aTraits, hasTraits: aTraits.length > 0,
-      artNoteLabel: isHeritage ? "Ancestry" : "Heritages",
-      artNote: isHeritage ? an.name : (an.heritages || []).map(h => h.name).join(" · ")
-    };
-    const aCounter = this.pad(hIdx + 1) + " / " + this.pad(aEntries.length);
-    const aActiveTab = "font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 15px;border-radius:2px;cursor:pointer;transition:all .18s;background:" + an.accent + ";border:1px solid " + an.accent + ";color:#1a120a;font-weight:700;";
-    const aIdleTab = "font-family:'Cinzel',serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 15px;border-radius:2px;cursor:pointer;transition:all .18s;background:" + this.hexToRgba(an.accent, .06) + ";border:1px solid " + this.hexToRgba(an.accent, .32) + ";color:#c9b79a;font-weight:500;";
-    const aTabs = aEntries.map((en, idx) => ({
-      label: en.src.name,
-      btnStyle: idx === hIdx ? aActiveTab : aIdleTab,
-      go: () => this.setState({ hi: idx, aReaderOpen: false })
-    }));
+      cv = {
+        name: pg.name, kicker: pg.kicker, tagline: pg.tagline, hasTagline: !!pg.tagline, playtest: !!pg.playtest,
+        hasArt: !!(pg.art && pg.art.img), img: pg.art ? pg.art.img : "", caption: pg.art ? (pg.art.caption || "") : "",
+        intro: this.rb(pg.intro, cctx, "18px"), hasIntro: (pg.intro || []).length > 0,
+        boxes: (pg.boxes || []).map(b => ({ label: b.label, value: b.value, runs: this.inl(b.text, cctx) })),
+        sections: secs,
+        nav: secs.map((x, i) => ({ title: x.title, group: x.group, showGroup: x.showGroup, go: () => this.scrollToEl(this._c4Els[i]) })),
+        tabs: C4.map((p2, i) => ({ label: p2.name, st: tabBase + (i === ci ? "background:#e2911c;border:1px solid #e2911c;color:#1a120a;font-weight:700;" : "background:rgba(226,145,28,.06);border:1px solid rgba(226,145,28,.32);color:#c9b79a;font-weight:500;"), go: () => { this.setState({ ci: i }); window.scrollTo(0, 0); } }))
+      };
+    }
 
     return {
       loading: false,
+      showCh4Home: s.view === "ch4Home", c4Cards,
+      showCh4: s.view === "ch4" && C4.length > 0, cv,
+      goCh4Home: () => { this.setState({ view: "ch4Home" }); window.scrollTo(0, 0); },
+      showShared: !!sv, sv: sv || {}, sharedCount,
+      goShared: () => { this.setState({ view: "shared", li: 0 }); window.scrollTo(0, 0); },
       showChapters: s.view === "chapters",
       chapterCards, moduleCards,
       showTools: s.view === "tools",
@@ -1240,26 +1842,25 @@ class Component extends DCLogic {
       noVideo: !vidId,
       videoSrc: vidId ? "https://www.youtube-nocookie.com/embed/" + vidId : "",
       showAncestryHome: s.view === "ancestryHome",
-      ancestryCards,
-      showAncestry: s.view === "ancestry",
-      an, av, avNoText: !av.hasText, avNoArt: !av.hasArt,
-      avArtLight: av.hasArt && !av.imgDark,
-      avArtDark: av.hasArt && av.imgDark,
-      aAncestryTabs: [aTabs[0]],
-      aHeritageTabs: aTabs.slice(1),
-      aAccentWrap, aReaderWrap, aTabs, aCounter,
-      aReaderOpen: s.aReaderOpen && s.view === "ancestry",
-      goChapters: () => this.setState({ view: "chapters", readerOpen: false, loreOpen: false, aReaderOpen: false }),
-      goAncestryHome: () => this.setState({ view: "ancestryHome", aReaderOpen: false }),
-      openAReader: () => this.setState({ aReaderOpen: true }),
-      closeAReader: () => this.setState({ aReaderOpen: false }),
-      aPrev: () => { const n = aEntries.length; this.setState(st => ({ hi: (st.hi - 1 + n) % n, aReaderOpen: false })); },
-      aNext: () => { const n = aEntries.length; this.setState(st => ({ hi: (st.hi + 1) % n, aReaderOpen: false })); },
+      ancestryCards, gridFilters, gridSummary,
+      showAncestry: s.view === "ancestry" || isVers,
+      goVersatile: () => goVers(0), versCount: vers.length ? vers.map(v => v.name).join(" · ") : "",
+      av, aAccentWrap, aTabs, aCounter, featFilters, featGroups,
+      tabOverview: curTab === "overview", tabLore: curTab === "lore", tabHeritages: curTab === "heritages", tabFeats: curTab === "feats",
+      aTopRef: el => { this._aTop = el; },
+      goTabHeritages: () => goTab("heritages"),
+      goTabFeats: () => goTab("feats"),
+      aReaderOpen: false,
+      goChapters: () => this.setState({ view: "chapters", readerOpen: false, loreOpen: false }),
+      goAncestryHome: () => { this.setState({ view: "ancestryHome" }); window.scrollTo(0, 0); },
+      aPrev: () => stepA(-1),
+      aNext: () => stepA(1),
       showHome: s.view === "home",
       showPantheon: s.view === "pantheon",
       pantheonCards,
       p, isPending, showDeity: s.view === "pantheon" && !isPending,
       noArt: d ? !d.hasArt : false,
+      _dImg: d && (d.imgStyle = { position: "absolute", top: "20px", left: "50%", transform: "translateX(-50%)", width: "98%", height: "660px", background: "url('" + (d.img || "") + "') top center / contain no-repeat", mixBlendMode: "multiply" }),
       accentWrap, readerWrap, tabs, d, counter,
       readerOpen: s.readerOpen && !isPending,
       hasLore,
