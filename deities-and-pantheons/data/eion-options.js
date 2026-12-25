@@ -1,4 +1,4 @@
-/* O Trovador — Chapter IV · Classes & Player Options · data (gerado em 2026-12-03) */
+/* O Trovador — Chapter IV · Classes & Player Options · data (gerado em 2026-12-25) */
 window.EION_OPTIONS = {
  "classes": [
   {
@@ -10,7 +10,7 @@ window.EION_OPTIONS = {
    "opening": [
     {
      "t": "p",
-     "text": "Every cult has a voice. Hieromancers are charismatic prophets who speak their god's judgment aloud and watch the world bend to make it true. With one word they raise the faithful above themselves, and with another they mark an enemy for ruin. They anoint the allies who walk beside them, lead them in battle, and answer to a Mandate that shapes how they lead: as the herald of ruin, the reader of signs, or the voice that spreads the word."
+     "text": "Every cult has a voice. Hieromancers are charismatic prophets who speak their god's judgment aloud, and what they say comes true. With one word they strengthen the faithful, and with another they mark an enemy for ruin. They anoint the allies who walk beside them and lead them in battle. Each answers to a Mandate that shapes how they lead: as the herald of ruin, the reader of signs, or the voice that spreads the word."
     }
    ],
    "keyAttribute": {
@@ -567,7 +567,7 @@ window.EION_OPTIONS = {
       "items": [
        {
         "t": "p",
-        "text": "Your god speaks through you. With a word you raise the faithful above themselves or mark an enemy for ruin, and the world bends to make your words true. You gain the Pronounce activity."
+        "text": "Your god speaks through you, and what you say comes true. With a word, you strengthen the faithful or mark an enemy for ruin. You gain the Pronounce activity."
        },
        {
         "t": "stat",
@@ -642,17 +642,11 @@ window.EION_OPTIONS = {
         "t": "ability",
         "name": "Grace and Ill Fortune.",
         "action": "",
-        "traits": [
-         "A Blessing works within the faithful: the god's favor steadies their hand and shields their mind",
-         "so it grants a status bonus like other magic that strengthens a creature from within",
-         "and it doesn't stack with similar boons. A Malediction never touches its victim. It turns the world against them: footing gives way",
-         "a stray glint dazzles",
-         "a shadow moves at the worst moment. Because the curse lives in the target's circumstances rather than in its body or mind",
-         "it imposes a circumstance penalty",
-         "and it compounds with fear and other hexes that weaken the creature itself."
-        ],
+        "traits": [],
         "entries": [],
-        "body": []
+        "body": [
+         "A Blessing works within the faithful. The god's favor steadies their hands and shields their minds, so it grants a status bonus, as other magic that strengthens a creature from within does, and it doesn't stack with those boons. A Malediction never touches its victim. It works on the world around them, so that their footing gives way or a stray glint dazzles them at the worst moment. Because the curse acts on the target's circumstances, it imposes a circumstance penalty, which stacks with the status penalties from fear and from hexes that weaken the creature itself."
+        ]
        }
       ]
      },
@@ -662,11 +656,7 @@ window.EION_OPTIONS = {
       "items": [
        {
         "t": "p",
-        "text": "*Your faith marks those who walk beside you, binding them to your god whether or not they worship it.*"
-       },
-       {
-        "t": "p",
-        "text": "During your daily preparations, you can perform a brief rite to anoint willing allies. The number of allies you can anoint is equal to your Charisma modifier (minimum 1). A creature you anoint becomes **Anointed** until your next daily preparations; you can't end an anointing early. When you anoint new allies, any previous anointings you made end. A creature that is already sanctified (holy or unholy) can't be anointed."
+        "text": "With a brief rite, you bind those who walk beside you to your god, whether or not they worship it. During your daily preparations, you can anoint a number of willing allies equal to your Charisma modifier (minimum 1). A creature you anoint becomes **Anointed** until your next daily preparations; you can't end an anointing early. When you anoint new allies, any previous anointings you made end. A creature that is already sanctified (holy or unholy) can't be anointed."
        },
        {
         "t": "p",
@@ -759,7 +749,7 @@ window.EION_OPTIONS = {
          },
          {
           "t": "p",
-          "text": "**Malevolent Inclination — The Apocalyptic** You foresee the catastrophe and work to bring it about. Ruin is your god's will, and you are its instrument."
+          "text": "**Malevolent Inclination — The Apocalyptic** You foresee the catastrophe and work to bring it about. Ruin is your god's will, and you carry it out."
          }
         ]
        }
@@ -771,7 +761,7 @@ window.EION_OPTIONS = {
       "items": [
        {
         "t": "p",
-        "text": "You read your god's will in entrails, stars and signs. You counsel the faithful and see what the enemy will do before it acts."
+        "text": "You read your god's will in entrails, stars, and signs. You counsel the faithful and see what the enemy will do before it acts."
        },
        {
         "t": "p",
@@ -799,7 +789,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "You saw this coming and shout a warning. The ally gains a +2 circumstance bonus to AC against the triggering attack, or to the triggering saving throw."
+          "text": "You saw this coming and shout a warning. The ally gains a +2 circumstance bonus to AC against the triggering attack or to the triggering saving throw."
          },
          {
           "t": "p",
@@ -819,7 +809,7 @@ window.EION_OPTIONS = {
          },
          {
           "t": "p",
-          "text": "**Malevolent Inclination — The Blood Augur** You read fate in the entrails of the sacrificed, and use what you learn to manipulate and dominate."
+          "text": "**Malevolent Inclination — The Blood Augur** You read fate in the entrails of the sacrificed and use what you learn to manipulate and dominate others."
          }
         ]
        }
@@ -860,7 +850,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "Your preaching pulls the foe's attention at the worst moment. Attempt a Deception check against the enemy's Perception DC. On a success, the enemy is off-guard against the triggering Strike."
+          "text": "Your preaching pulls the foe's attention away at the worst moment. Attempt a Deception check against the enemy's Perception DC. On a success, the enemy is off-guard against the triggering Strike."
          },
          {
           "t": "p",
@@ -880,7 +870,7 @@ window.EION_OPTIONS = {
          },
          {
           "t": "p",
-          "text": "**Malevolent Inclination — The False Prophet** You preach whatever it takes to rule. Other people's faith is your tool."
+          "text": "**Malevolent Inclination — The False Prophet** You preach whatever it takes to rule, and you use other people's faith to do it."
          }
         ]
        }
@@ -904,11 +894,7 @@ window.EION_OPTIONS = {
        },
        {
         "t": "p",
-        "text": "A penitence can't atone for a grave betrayal of your deity, such as renouncing it; the GM decides. Those acts still require the *atone* ritual."
-       },
-       {
-        "t": "p",
-        "text": "**Intercession (9th)** You can perform a penitence on behalf of one of your Anointed, paying the cost yourself."
+        "text": "A penitence can't atone for a grave betrayal of your deity, such as renouncing it. The GM decides which acts are grave enough, and those still require the *atone* ritual."
        }
       ]
      },
@@ -948,15 +934,11 @@ window.EION_OPTIONS = {
         "t": "ability",
         "name": "Settlement Keywords.",
         "action": "",
-        "traits": [
-         "Check the settlement's keywords before the activity. If the deity's edicts are at odds with the settlement",
-         "the DC is hard. If the edicts are forbidden there",
-         "the activity takes 1 hour",
-         "and a failure or critical failure can lead to disastrous consequences",
-         "such as exposing yourselves to the authorities or to enemies of your faith."
-        ],
+        "traits": [],
         "entries": [],
-        "body": []
+        "body": [
+         "Check the settlement's keywords before the activity. If the deity's edicts are at odds with the settlement, the DC is hard. If the edicts are forbidden there, the activity takes 1 hour, and a failure or critical failure can lead to disastrous consequences, such as exposing yourselves to the authorities or to enemies of your faith."
+        ]
        }
       ]
      },
@@ -1084,7 +1066,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "Your preaching sets the faithful ablaze. While in the area and under your Blessing, Anointed allies deal 1d4 spirit damage with Anointed Strikes, instead of 1."
+          "text": "Your preaching fills the faithful with fervor. While in the area and under your Blessing, Anointed allies deal 1d4 spirit damage with Anointed Strikes, instead of their usual amount."
          },
          {
           "t": "p",
@@ -1186,7 +1168,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "You saw this thread of fate and sever it. The target rolls the triggering attack roll twice and uses the worse result."
+          "text": "You see this thread of fate and sever it. The target rolls the triggering attack roll twice and uses the worse result."
          }
         ],
         "note": "Haruspex"
@@ -1471,7 +1453,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "The faith you placed in your Anointed lets your power flow through them. If the next action you use is to Cast a Spell that has a range, the spell uses that ally as its point of origin; calculate range and cover from the ally's space instead of yours."
+          "text": "Your power flows through an ally you have bound to your god. If the next action you use is to Cast a Spell that has a range, the spell uses that ally as its point of origin; calculate range and cover from the ally's space instead of yours."
          },
          {
           "t": "p",
@@ -1656,7 +1638,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "No distance spares the condemned. When your Ruin Destiny has you Strike, whether you Pronounced or Sustained the Malediction, you can Step before you make the Strike."
+          "text": "You close in on the condemned as you speak. When your Ruin Destiny has you Strike, whether you Pronounced or Sustained the Malediction, you can Step before you make the Strike."
          }
         ],
         "note": ""
@@ -1831,7 +1813,7 @@ window.EION_OPTIONS = {
          },
          {
           "t": "p",
-          "text": "**Chains of Faith (Malediction)** Unseen chains of your faith drag at the condemned. While under this Malediction, the target takes a –5-foot status penalty to all its Speeds. In addition, when you Pronounce or Sustain this Malediction, until the start of your next turn, the first square the target moves into on its turn is difficult terrain for it. Since a creature can't Step into difficult terrain, this also prevents the target from Stepping."
+          "text": "**Chains of Faith (Malediction)** Unseen chains drag at the condemned. While under this Malediction, the target takes a –5-foot status penalty to all its Speeds. In addition, when you Pronounce or Sustain this Malediction, until the start of your next turn, the first square the target moves into on its turn is difficult terrain for it. Since a creature can't Step into difficult terrain, this also prevents the target from Stepping."
          }
         ],
         "note": ""
@@ -1849,7 +1831,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "Your god's own prayers come to you as easily as breathing. Each spell your deity grants that is in your repertoire is a signature spell for you. These don't count against the number of signature spells you can choose."
+          "text": "You know your god's own prayers by heart. Each spell your deity grants that is in your repertoire is a signature spell for you. These don't count against the number of signature spells you can choose."
          }
         ],
         "note": ""
@@ -1910,7 +1892,7 @@ window.EION_OPTIONS = {
          },
          {
           "t": "p",
-          "text": "**Procession (Blessing)** Your faithful advance as one. When you Pronounce or Sustain this Blessing, one Anointed ally under it can Step as a free action."
+          "text": "**Procession (Blessing)** Your words keep the faithful moving. When you Pronounce or Sustain this Blessing, one Anointed ally under it can Step as a free action."
          }
         ],
         "note": ""
@@ -2017,7 +1999,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "You weave a curse into your magic, letting the target's own weakness seal its fate. If the next action you use is to Cast a Spell that requires at least one enemy to attempt a saving throw, choose one enemy affected by the spell that is within your pronouncement range and isn't immune to your Malediction. Its save against the spell also determines the result of your Malediction."
+          "text": "You weave a curse into your magic, so that how well a creature resists the spell also decides its fate. If the next action you use is to Cast a Spell that requires at least one enemy to attempt a saving throw, choose one enemy affected by the spell that is within your pronouncement range and isn't immune to your Malediction. Its save against the spell also determines the result of your Malediction."
          },
          {
           "t": "p",
@@ -3084,7 +3066,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "Your blow carries the certainty of the end. Make a Strike with the required weapon; if it's a ranged weapon, the target must be within its first range increment. This Strike counts as two attacks when calculating your multiple attack penalty. On a hit, the Strike deals an additional 2d6 spirit damage and the target becomes frightened 1, or frightened 2 on a critical hit."
+          "text": "Your blow convinces the target that its end has come. Make a Strike with the required weapon; if it's a ranged weapon, the target must be within its first range increment. This Strike counts as two attacks when calculating your multiple attack penalty. On a hit, the Strike deals an additional 2d6 spirit damage and the target becomes frightened 1, or frightened 2 on a critical hit."
          },
          {
           "t": "p",
@@ -3243,7 +3225,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "Every movement on the field is foretold to you a heartbeat before it happens. You gain an imprecise sense with a range equal to the area that detects all creatures, including invisible ones. Creatures within the area can't be undetected by you; at worst they're hidden."
+          "text": "Every movement on the field is foretold to you a heartbeat before it happens. You gain an imprecise sense with a range equal to the area that detects all creatures, including invisible ones. Creatures within the area can't be undetected by you, though they can still be hidden."
          }
         ],
         "note": "Haruspex Tutelage, 5th"
@@ -3551,7 +3533,7 @@ window.EION_OPTIONS = {
         "body": [
          {
           "t": "p",
-          "text": "Your Mandate's purpose takes hold of your words. You gain your Mandate's Destiny (Ruin, Vision, or Faith), which you can add to your pronouncements as normal."
+          "text": "Your words begin to serve your Mandate. You gain your Mandate's Destiny (Ruin, Vision, or Faith), which you can add to your pronouncements as normal."
          }
         ],
         "note": ""
@@ -3738,11 +3720,11 @@ window.EION_OPTIONS = {
      "items": [
       {
        "t": "p",
-       "text": "Nature is not only growth. It is also the rot that feeds the soil, the winter, the field left fallow so it can bear again, the carrion-eater, the bone that becomes earth. Ore becomes a blade, the blade rusts, and the rust returns to the ground. Druids of the Fallow order tend this side of the Cycle: death, decay and return. To them, undeath that arises naturally, such as those born to it, is a part of the Cycle. What breaks the Cycle is forcing a soul or body to remain outside it."
+       "text": "Rot feeds the soil, and a field left fallow through the winter can bear again. Carrion-eaters strip what has died, and bone becomes earth. Ore becomes a blade, the blade rusts, and the rust returns to the ground. Druids of the Fallow order tend this side of the Cycle, in which things die, decay, and return. To them, undeath that arises naturally, as it does in peoples born to it, is a part of the Cycle, and the Cycle breaks when a soul or body is forced to remain outside it."
       },
       {
        "t": "p",
-       "text": "Many Fallow druids are themselves touched by undeath, such as Raveran or Zavra, and the order's magic lets them heal and be healed by the void as other druids are by vitality. Because metal is the bone of the earth, Fallow druids also call on the iron that has already returned to the Cycle: coffin nails, buried blades, rust in the soil, the iron in blood."
+       "text": "Many Fallow druids are themselves touched by undeath, as Raveran and Zavra are, and the order's magic lets them heal with the void and be healed by it, as other druids do with vitality. Because metal is the bone of the earth, Fallow druids also call on the iron that has already returned to the Cycle, such as coffin nails, buried blades, rust in the soil, and the iron in blood."
       }
      ]
     },
@@ -3768,7 +3750,7 @@ window.EION_OPTIONS = {
       },
       {
        "t": "p",
-       "text": "**Metal Spells** Fallow druids have access to the uncommon metal spells marked **Access** Fallow order: *coffin nails* (1st), *iron thornfield* (2nd), *bloodiron* (3rd), *shrapnel bloom* (5th), *ossuary blades* (7th), *tide of rust* (8th) and *iron requiem* (9th)."
+       "text": "**Metal Spells** Fallow druids have access to the uncommon metal spells marked **Access** Fallow order: *coffin nails* (1st), *iron thornfield* (2nd), *bloodiron* (3rd), *shrapnel bloom* (5th), *ossuary blades* (7th), *tide of rust* (8th), and *iron requiem* (9th)."
       },
       {
        "t": "stat",
@@ -4031,7 +4013,7 @@ window.EION_OPTIONS = {
        "body": [
         {
          "t": "p",
-         "text": "The land around you becomes a field of the Cycle's turning. You gain the *barrow ground* order spell."
+         "text": "You can turn the land around you into grave soil. You gain the *barrow ground* order spell."
         }
        ]
       },
@@ -4137,7 +4119,7 @@ window.EION_OPTIONS = {
       },
       {
        "t": "p",
-       "text": "If you have the fae trait and your class gives you the Spellcasting class feature, you must select Scyvoss Casting as your 1st-level ancestry feat. If you have the fae trait, you can't take a spellcasting dedication feat unless you have Scyvoss Casting."
+       "text": "If you have the fae trait and your class gives you the Spellcasting class feature, you must select Scyvoss Casting as your 1st-level ancestry feat. If you have the fae trait and take a spellcasting dedication feat, you gain Scyvoss Casting as a bonus feat if you don't already have it. When you gain Scyvoss Casting this way, you don't gain the additional class feat it grants."
       },
       {
        "t": "h",
@@ -4230,7 +4212,7 @@ window.EION_OPTIONS = {
         },
         {
          "t": "p",
-         "text": "If you have the Spellcasting class feature from your class, you gain a 1st-level class feat."
+         "text": "If your class gives you the Spellcasting class feature, you also gain a 1st-level class feat. A spellcasting dedication feat never grants you this additional class feat."
         }
        ],
        "note": ""
@@ -4394,7 +4376,7 @@ window.EION_OPTIONS = {
        "body": [
         {
          "t": "p",
-         "text": "You read spellcasting the way an artist reads another's work. You can Recognize a Spell as a free action once per round. If you critically succeed, you can call out a warning: each ally within 30 feet who can hear you also gains the +1 circumstance bonus to its saving throw or AC against that spell."
+         "text": "You read spellcasting the way an artist reads another's work. You gain the Recognize Spell skill feat, and once per round you can use it as a free action instead of a reaction. If you critically succeed, you can call out a warning: each ally within 30 feet who can hear you also gains the +1 circumstance bonus to its saving throw or AC against that spell."
         },
         {
          "t": "p",
@@ -4549,11 +4531,11 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "You send out a pulse of primal-touched spirit-sense, attuned to the residual working that animates the artificial and the crafted. You detect the presence or absence of creatures with the **construct** trait, artificial devices (clockwork mechanisms, firearms, alchemical engines, and other worked machinery), and mechanical traps or hazards within the area. You receive no information beyond presence or absence. You can choose to ignore constructs, devices, and traps you're fully aware of, such as gear carried by you or your allies, or a trap you've already found."
+      "text": "You send out a pulse of primal spirit attuned to the workings that animate crafted things. You detect the presence or absence of creatures with the **construct** trait, artificial devices (clockwork mechanisms, firearms, alchemical engines, and other worked machinery), and mechanical traps or hazards within the area. You receive no information beyond presence or absence. You can choose to ignore constructs, devices, and traps you're fully aware of, such as gear carried by you or your allies, or a trap you've already found."
      },
      {
       "t": "p",
-      "text": "You detect a construct, device, or trap disguised or concealed by illusion or shapechanging magic only if that concealing effect has a lower rank than your Spiritwire Sense. However, a disguised construct or device that isn't actively concealing its nature (i.e., isn't deceptive in its own right) is typically detected normally."
+      "text": "You detect a construct, device, or trap disguised or concealed by illusion or shapechanging magic only if that concealing effect has a lower rank than your Spiritwire Sense. However, a construct or device whose disguise isn't meant to conceal its nature is typically detected normally."
      },
      {
       "t": "p",
@@ -4600,7 +4582,7 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "You turn a sliver of your patron's hunger against the target, souring its gut with a hollow, sickening craving for everything it does not have. The spell deals 1d6 mental damage, with a basic Will save. If the target critically fails the save, it is also sickened 1."
+      "text": "You turn a sliver of your patron's hunger against the target, whose gut sours with craving for everything it does not have. The spell deals 1d6 mental damage, with a basic Will save. If the target critically fails the save, it is also sickened 1."
      },
      {
       "t": "p",
@@ -4638,7 +4620,7 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "You intone a verse of the Black Sun's litany, and those within it hear the voice of a light that does not warm. The hymn deals 1d8 spirit damage, with a basic Fortitude save. If a target critically fails the save, the dark radiance of the verse also leaves it dazzled until the end of your next turn."
+      "text": "You intone a verse of the Black Sun's litany, and those in its path hear the voice of a light that does not warm. The hymn deals 1d8 spirit damage, with a basic Fortitude save. If a target critically fails the save, the dark radiance of the verse also leaves it dazzled until the end of your next turn."
      },
      {
       "t": "p",
@@ -4671,7 +4653,7 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "Shadowstuff seeps from your fissures and hardens into a barrier at your side. This counts as using the Raise a Shield action, giving you a +1 circumstance bonus to AC until the start of your next turn, but it doesn't require a hand to use. You can Shield Block with the umbral shield; it has Hardness 3. You can use the spell's reaction to reduce damage from any spell or magical effect, even if it doesn't deal physical damage. When you Shield Block, the shield tears apart into a cloud of shadow; if the creature that broke it is within 5 feet, it must attempt a Fortitude save. On a failure, it is dazzled until the end of its next turn. On a critical failure, it is also sickened 1. After you use Shield Block, the spell ends and you can't cast it again for 10 minutes."
+      "text": "Shadow matter seeps from your fissures and hardens into a barrier at your side. This counts as using the Raise a Shield action, giving you a +1 circumstance bonus to AC until the start of your next turn, but it doesn't require a hand to use. You can Shield Block with the umbral shield; it has Hardness 3. You can use the spell's reaction to reduce damage from any spell or magical effect, even if it doesn't deal physical damage. When you Shield Block, the shield tears apart into a cloud of shadow; if the creature that broke it is within 5 feet, it must attempt a Fortitude save. On a failure, it is dazzled until the end of its next turn. On a critical failure, it is also sickened 1. After you use Shield Block, the spell ends and you can't cast it again for 10 minutes."
      },
      {
       "t": "p",
@@ -4906,7 +4888,7 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "Rusted spikes, broken blades and grave nails push up through the ground. Each creature in the area when you Cast the Spell takes 2d4 piercing damage with a basic Reflex save. For the duration, the area is difficult terrain, and a creature takes 2d4 piercing damage for each move action in which it enters at least one square of the area (no save). You can Dismiss the spell."
+      "text": "Rusted spikes, broken blades, and grave nails push up through the ground. Each creature in the area when you Cast the Spell takes 2d4 piercing damage with a basic Reflex save. For the duration, the area is difficult terrain, and a creature takes 2d4 piercing damage for each move action in which it enters at least one square of the area (no save). You can Dismiss the spell."
      },
      {
       "t": "p",
@@ -5057,7 +5039,7 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "The blades buried with the dead rise from the ground in a single rank, cutting through everything in their path. Each creature in the line takes 8d10 slashing damage with a basic Reflex save. A creature that fails also takes 3d6 persistent bleed damage (6d6 on a critical failure). The blades remain in the line until the start of your next turn, making it difficult terrain."
+      "text": "The blades buried with the dead rise from the ground in a single row, cutting through everything in their path. Each creature in the line takes 8d10 slashing damage with a basic Reflex save. A creature that fails also takes 3d6 persistent bleed damage (6d6 on a critical failure). The blades remain in the line until the start of your next turn, making it difficult terrain."
      },
      {
       "t": "p",
@@ -5147,7 +5129,7 @@ window.EION_OPTIONS = {
     "body": [
      {
       "t": "p",
-      "text": "Every buried nail, blade and grave-iron in the earth answers your call at once, erupting as a forest of spikes. Each creature in the area takes 16d6 piercing damage with a basic Reflex save. A creature that critically fails is also immobilized for 1 round; it can attempt to Escape against your spell DC to end the immobilized condition. For the duration, the area is difficult terrain. You can Dismiss the spell."
+      "text": "Every nail, blade, and scrap of grave iron in the earth answers your call at once and erupts as a forest of spikes. Each creature in the area takes 16d6 piercing damage with a basic Reflex save. A creature that critically fails is also immobilized for 1 round; it can attempt to Escape against your spell DC to end the immobilized condition. For the duration, the area is difficult terrain. You can Dismiss the spell."
      },
      {
       "t": "p",
@@ -5158,11 +5140,18 @@ window.EION_OPTIONS = {
   ]
  },
  "equipment": {
+  "intro": [
+   {
+    "t": "p",
+    "text": "Each weapon uses the critical specialization effect of its weapon group (Player Core 283). The concussive and repeating traits appear in Guns & Gears, and the razing and tethered traits appear in Treasure Vault."
+   }
+  ],
   "weapons": [
    {
     "id": "aldarian-blades",
     "name": "Aldarian Blades",
     "rarity": "Uncommon",
+    "extraTraits": [],
     "category": "Advanced",
     "group": "Sword",
     "hands": "2",
@@ -5176,10 +5165,132 @@ window.EION_OPTIONS = {
     "price": "5 gp",
     "range": null,
     "reload": null,
-    "text": "The favored weapon of Aldar: two mirrored blades fused hilt-to-hilt along a single spine, swept in wide curves so the whole weapon turns like one whirling edge.",
+    "text": "Two swords forged hilt to hilt as one weapon, which its wielder keeps turning in wide arcs. Aldarian blades are the double-bladed sword that Aldar favors, and the Steel Saints carry them as the signature weapon of their sect.",
     "critSpec": null,
     "access": null,
     "img": "art/weapon-aldarian-blades.webp"
+   },
+   {
+    "id": "ardhum-chains",
+    "name": "Ardhûm Chains",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Ardhûm"
+    ],
+    "category": "Advanced",
+    "group": "Pick",
+    "hands": "1",
+    "damage": "1d6 P",
+    "traits": [
+     "Climbing",
+     "Fatal d10",
+     "Tethered",
+     "Thrown 10 ft.",
+     "Versatile B"
+    ],
+    "bulk": "L",
+    "price": "3 gp",
+    "range": null,
+    "reload": null,
+    "text": "This one-handed pick has a hammer face on the back of its head and is fixed to a short length of chain. The Legions use it to climb shafts and broken stairwells. In a fight, the wielder throws it a short distance and hauls it back along the chain.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "blade-wall",
+    "name": "Blade Wall",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Ardhûm"
+    ],
+    "category": "Advanced",
+    "group": "Shield",
+    "hands": "1",
+    "damage": "1d8 P",
+    "traits": [
+     "Attached to shield",
+     "Shove"
+    ],
+    "bulk": "—",
+    "price": "2 gp",
+    "range": null,
+    "reload": null,
+    "text": "This facing of forged spikes bolts over the front of a shield, and a heavy, curved lip runs along its bottom edge. The spikes turn every bash into a wound, and the lip lets the bearer drive a foe back. Ardhûm Legions advance behind ranks of these shields, locked edge to edge.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "briarfang",
+    "name": "Briarfang",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Fae"
+    ],
+    "category": "Advanced",
+    "group": "Knife",
+    "hands": "1",
+    "damage": "1d6 P",
+    "traits": [
+     "Agile",
+     "Deadly d6",
+     "Disarm",
+     "Finesse",
+     "Versatile S"
+    ],
+    "bulk": "L",
+    "price": "4 gp",
+    "range": null,
+    "reload": null,
+    "text": "The guard of this slender dagger splits into two crescent prongs that rise alongside the blade to trap an opponent's steel. It is most common among the Cyran, but Fae of every House learn to use it.",
+    "critSpec": null,
+    "access": null,
+    "img": "art/weapon-briarfang.webp"
+   },
+   {
+    "id": "crossbalest",
+    "name": "Crossbalest",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Ardhûm"
+    ],
+    "category": "Advanced",
+    "group": "Crossbow",
+    "hands": "2",
+    "damage": "1d10 P",
+    "traits": [
+     "Backstabber",
+     "Deadly d10"
+    ],
+    "bulk": "1",
+    "price": "10 gp",
+    "range": "60 ft.",
+    "reload": "1",
+    "text": "The Ardhûm built this compact crossbow for the tunnels of the Great March. Two stacked pairs of short, thick limbs take the place of a single wide bow, giving it the punch of an arbalest in a frame narrow enough to shoulder in a corridor. The hardwood stock is banded with dark iron and marked with the sigils of its owner's Legion.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "durkhal",
+    "name": "Durkhal",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Drork"
+    ],
+    "category": "Martial",
+    "group": "Club",
+    "hands": "1",
+    "damage": "1d8 B",
+    "traits": [
+     "Shove",
+     "Versatile P"
+    ],
+    "bulk": "1",
+    "price": "2 gp",
+    "range": null,
+    "reload": null,
+    "text": "This steel-hafted mace has a ring of forged horns for a head. It crushes like any mace, and when turned on its side it pierces with the points of the horns. Its grip carries the same treated hide and horn inlay as the blades of Ortéria.",
+    "critSpec": null,
+    "access": null
    },
    {
     "id": "faeblade",
@@ -5193,18 +5304,162 @@ window.EION_OPTIONS = {
     "hands": "2",
     "damage": "1d10 S",
     "traits": [
-     "Finesse",
      "Fatal d12",
+     "Finesse",
      "Versatile P"
     ],
     "bulk": "2",
     "price": "9 gp",
     "range": null,
     "reload": null,
-    "text": "The long, curved two-handed blade of the Fae Houses. Every Fae, regardless of House, is familiar with it through Fae Weapon Familiarity.",
+    "text": "This tall, slender two-handed sword has a blade that curves like a shallow S along its length. Fae of every House train with it.",
     "critSpec": null,
     "access": null,
     "img": "art/weapon-faeblade.webp"
+   },
+   {
+    "id": "khezhul",
+    "name": "Khezhul",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Drork"
+    ],
+    "category": "Martial",
+    "group": "Knife",
+    "hands": "1",
+    "damage": "1d4 S",
+    "traits": [
+     "Agile",
+     "Deadly d8",
+     "Grapple"
+    ],
+    "bulk": "L",
+    "price": "1 gp",
+    "range": null,
+    "reload": null,
+    "text": "Every adult Drork carries one of these curved daggers in the sash. The double-edged blade bends in a J shape around a thick central rib, and it is made for fighting close enough to seize an opponent.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "ortenzhar",
+    "name": "Ortenzhar",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Drork"
+    ],
+    "category": "Advanced",
+    "group": "Sword",
+    "hands": "1",
+    "damage": "1d8 S",
+    "traits": [
+     "Forceful",
+     "Sweep"
+    ],
+    "bulk": "1",
+    "price": "2 gp",
+    "range": null,
+    "reload": null,
+    "text": "The long blade of the Ortérian forges is curved and weighted toward the tip for a measured overhead strike. Its guard is faced with shed scale-plates. The grip is wrapped in treated hide inlaid with horn, which the bearer can identify by touch in complete darkness.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "serpent-coil",
+    "name": "Serpent Coil",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Szaelith"
+    ],
+    "category": "Advanced",
+    "group": "Flail",
+    "hands": "1",
+    "damage": "1d6 S",
+    "traits": [
+     "Finesse",
+     "Grapple",
+     "Reach",
+     "Trip"
+    ],
+    "bulk": "L",
+    "price": "1 gp",
+    "range": null,
+    "reload": null,
+    "text": "This barbed lash of braided hide and scale wraps a limb or a throat as its wielder's own coils would.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "serpentfang-spear",
+    "name": "Serpentfang Spear",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Szaelith"
+    ],
+    "category": "Advanced",
+    "group": "Spear",
+    "hands": "2",
+    "damage": "1d8 P",
+    "traits": [
+     "Injection",
+     "Reach",
+     "Versatile poison"
+    ],
+    "bulk": "1",
+    "price": "4 gp",
+    "range": null,
+    "reload": null,
+    "text": "This long haft is tipped with a hollow shard of crystallized abyssal venom. The bearer can load the shard with poison and drive the dose home after the point strikes. The spear's reach suits a body that strikes upward from a lower coil.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "tavrak",
+    "name": "Tavrâk",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Drork"
+    ],
+    "category": "Martial",
+    "group": "Axe",
+    "hands": "1",
+    "damage": "1d6 S",
+    "traits": [
+     "Agile",
+     "Sweep",
+     "Trip"
+    ],
+    "bulk": "L",
+    "price": "1 gp",
+    "range": null,
+    "reload": null,
+    "text": "The saddle axe of the Ortérian guard has a long, slender steel haft and a crescent blade whose lower tip curls back into a hook. It is made to cut from above and to drag an opponent or a rider to the ground.",
+    "critSpec": null,
+    "access": null
+   },
+   {
+    "id": "thesskar",
+    "name": "Thesskar",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Szaelith"
+    ],
+    "category": "Martial",
+    "group": "Sword",
+    "hands": "1",
+    "damage": "1d6 S",
+    "traits": [
+     "Backstabber",
+     "Deadly d8",
+     "Finesse"
+    ],
+    "bulk": "1",
+    "price": "2 gp",
+    "range": null,
+    "reload": null,
+    "text": "Every Szaelith keeps one of these curved hand-blades close. The blade is heavy at the edge, made more for opening wounds than for parrying.",
+    "critSpec": null,
+    "access": null
    },
    {
     "id": "voltaic-discharger",
@@ -5229,45 +5484,67 @@ window.EION_OPTIONS = {
     "price": "10 gp",
     "range": "60 ft.",
     "reload": "0",
-    "text": "A handheld discharge device built by the galvarcanic artificers of Cyratis.",
-    "critSpec": "Critical Specialization Effect (Firearm group): The target must succeed at a Fortitude save against your class DC or be stunned 1.",
-    "access": "Galvarcanic Implants ancestry feat (Cyran)",
+    "text": "The galvarcanic artificers of Cyratis build this handheld weapon, which fires a conductive slug wrapped in galvanic charge.",
+    "critSpec": null,
+    "access": "You have the Galvarcanic Implants feat.",
     "img": "art/weapon-voltaic-discharger.webp"
    },
    {
-    "id": "briarfang",
-    "name": "Briarfang",
+    "id": "voltaic-longcaster",
+    "name": "Voltaic Longcaster",
     "rarity": "Uncommon",
     "extraTraits": [
-     "Fae"
+     "Fae",
+     "Galvarcanic"
     ],
     "category": "Advanced",
-    "group": "Knife",
-    "hands": "1",
-    "damage": "1d4 P",
+    "group": "Firearm",
+    "hands": "2",
+    "damage": "1d6 P",
     "traits": [
-     "Agile",
-     "Deadly d6",
-     "Disarm",
-     "Finesse",
-     "Versatile S"
+     "Concussive",
+     "Fatal d12",
+     "Repeating",
+     "Versatile E"
     ],
-    "bulk": "L",
-    "price": "4 gp",
+    "bulk": "1",
+    "price": "18 gp",
+    "range": "120 ft.",
+    "reload": "0",
+    "text": "The artificers of Cyratis built this two-handed counterpart of the voltaic discharger to fire over long distances.",
+    "critSpec": null,
+    "access": "You have the Galvarcanic Implants feat."
+   },
+   {
+    "id": "warpick",
+    "name": "Warpick",
+    "rarity": "Uncommon",
+    "extraTraits": [
+     "Ardhûm"
+    ],
+    "category": "Martial",
+    "group": "Pick",
+    "hands": "2",
+    "damage": "1d10 P",
+    "traits": [
+     "Fatal d12",
+     "Razing"
+    ],
+    "bulk": "2",
+    "price": "2 gp",
     "range": null,
     "reload": null,
-    "text": "A slender main-gauche-style dagger whose guard splits into two crescent prongs that rise alongside the blade, built to trap an opponent's steel and open the guard. It's a universal Fae weapon, favored by the Cyran.",
-    "critSpec": "Critical Specialization Effect (Knife group): The target takes 1d6 persistent bleed damage. You gain an item bonus to this bleed damage equal to the weapon's item bonus to attack rolls.",
-    "access": null,
-    "img": "art/weapon-briarfang.webp"
+    "text": "The head of this two-handed war mattock has a long, heavy spike on one side and a broad adze blade on the other. Gwanros taught that whoever can raise a wall can bring one down, and the Ardhûm use the warpick for both.",
+    "critSpec": null,
+    "access": null
    }
   ],
   "traits": [
    {
     "name": "Galvarcanic",
-    "text": "This item draws its power from a Galvarcanic Implant. A wielder without an installed Galvarcanic Implant cannot fire or activate it — treat its magazine or charge as permanently empty for that creature, regardless of any ammunition or recharge they might otherwise have."
+    "text": "An item with this trait draws its power from a galvarcanic implant (see the Galvarcanic Implants ancestry feat). If you don't have an implant, you can't fire or activate the item. Treat its magazine or charge as empty for you, even if the item has ammunition or has been recharged."
    }
   ],
-  "note": "Texto de descrição das armas resumido do New Weapons.md (o documento-fonte é de staging e mistura notas de design). Estatísticas copiadas sem alteração."
+  "note": "Gerado de Weapons of Eion.md por parse_weapons.py."
  }
 };
