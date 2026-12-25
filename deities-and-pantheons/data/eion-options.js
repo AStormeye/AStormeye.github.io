@@ -5165,6 +5165,7 @@ window.EION_OPTIONS = {
     "price": "5 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "Two swords forged hilt to hilt as one weapon, which its wielder keeps turning in wide arcs. Aldarian blades are the double-bladed sword that Aldar favors, and the Steel Saints carry them as the signature weapon of their sect.",
     "critSpec": null,
     "access": null,
@@ -5192,9 +5193,11 @@ window.EION_OPTIONS = {
     "price": "3 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "This one-handed pick has a hammer face on the back of its head and is fixed to a short length of chain. The Legions use it to climb shafts and broken stairwells. In a fight, the wielder throws it a short distance and hauls it back along the chain.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-ardhum-chains.webp"
    },
    {
     "id": "blade-wall",
@@ -5215,9 +5218,11 @@ window.EION_OPTIONS = {
     "price": "2 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "This facing of forged spikes bolts over the front of a shield, and a heavy, curved lip runs along its bottom edge. The spikes turn every bash into a wound, and the lip lets the bearer drive a foe back. Ardhûm Legions advance behind ranks of these shields, locked edge to edge.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-blade-wall.webp"
    },
    {
     "id": "briarfang",
@@ -5241,6 +5246,7 @@ window.EION_OPTIONS = {
     "price": "4 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "The guard of this slender dagger splits into two crescent prongs that rise alongside the blade to trap an opponent's steel. It is most common among the Cyran, but Fae of every House learn to use it.",
     "critSpec": null,
     "access": null,
@@ -5265,9 +5271,12 @@ window.EION_OPTIONS = {
     "price": "10 gp",
     "range": "60 ft.",
     "reload": "1",
+    "magazine": null,
     "text": "The Ardhûm built this compact crossbow for the tunnels of the Great March. Two stacked pairs of short, thick limbs take the place of a single wide bow, giving it the punch of an arbalest in a frame narrow enough to shoulder in a corridor. The hardwood stock is banded with dark iron and marked with the sigils of its owner's Legion.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-crossbalest.webp",
+    "imgRatio": "3/2"
    },
    {
     "id": "durkhal",
@@ -5288,9 +5297,11 @@ window.EION_OPTIONS = {
     "price": "2 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "This steel-hafted mace has a ring of forged horns for a head. It crushes like any mace, and when turned on its side it pierces with the points of the horns. Its grip carries the same treated hide and horn inlay as the blades of Ortéria.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-durkhal.webp"
    },
    {
     "id": "faeblade",
@@ -5312,6 +5323,7 @@ window.EION_OPTIONS = {
     "price": "9 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "This tall, slender two-handed sword has a blade that curves like a shallow S along its length. Fae of every House train with it.",
     "critSpec": null,
     "access": null,
@@ -5337,9 +5349,11 @@ window.EION_OPTIONS = {
     "price": "1 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "Every adult Drork carries one of these curved daggers in the sash. The double-edged blade bends in a J shape around a thick central rib, and it is made for fighting close enough to seize an opponent.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-khezhul.webp"
    },
    {
     "id": "ortenzhar",
@@ -5360,9 +5374,11 @@ window.EION_OPTIONS = {
     "price": "2 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "The long blade of the Ortérian forges is curved and weighted toward the tip for a measured overhead strike. Its guard is faced with shed scale-plates. The grip is wrapped in treated hide inlaid with horn, which the bearer can identify by touch in complete darkness.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-ortenzhar.webp"
    },
    {
     "id": "serpent-coil",
@@ -5385,6 +5401,7 @@ window.EION_OPTIONS = {
     "price": "1 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "This barbed lash of braided hide and scale wraps a limb or a throat as its wielder's own coils would.",
     "critSpec": null,
     "access": null
@@ -5409,6 +5426,7 @@ window.EION_OPTIONS = {
     "price": "4 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "This long haft is tipped with a hollow shard of crystallized abyssal venom. The bearer can load the shard with poison and drive the dose home after the point strikes. The spear's reach suits a body that strikes upward from a lower coil.",
     "critSpec": null,
     "access": null
@@ -5433,9 +5451,11 @@ window.EION_OPTIONS = {
     "price": "1 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "The saddle axe of the Ortérian guard has a long, slender steel haft and a crescent blade whose lower tip curls back into a hook. It is made to cut from above and to drag an opponent or a rider to the ground.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-tavrak.webp"
    },
    {
     "id": "thesskar",
@@ -5457,6 +5477,7 @@ window.EION_OPTIONS = {
     "price": "2 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "Every Szaelith keeps one of these curved hand-blades close. The blade is heavy at the edge, made more for opening wounds than for parrying.",
     "critSpec": null,
     "access": null
@@ -5484,7 +5505,8 @@ window.EION_OPTIONS = {
     "price": "10 gp",
     "range": "60 ft.",
     "reload": "0",
-    "text": "The galvarcanic artificers of Cyratis build this handheld weapon, which fires a conductive slug wrapped in galvanic charge.",
+    "magazine": "6 slugs, 6 sp, Bulk —",
+    "text": "The galvarcanic artificers of Cyratis build this handheld weapon, which fires a conductive slug wrapped in galvanic charge. A voltaic discharger magazine holds 6 slugs.",
     "critSpec": null,
     "access": "You have the Galvarcanic Implants feat.",
     "img": "art/weapon-voltaic-discharger.webp"
@@ -5511,7 +5533,8 @@ window.EION_OPTIONS = {
     "price": "18 gp",
     "range": "120 ft.",
     "reload": "0",
-    "text": "The artificers of Cyratis built this two-handed counterpart of the voltaic discharger to fire over long distances.",
+    "magazine": "8 slugs, 8 sp, Bulk —",
+    "text": "The artificers of Cyratis built this two-handed counterpart of the voltaic discharger to fire over long distances. A voltaic longcaster magazine holds 8 slugs.",
     "critSpec": null,
     "access": "You have the Galvarcanic Implants feat."
    },
@@ -5534,9 +5557,11 @@ window.EION_OPTIONS = {
     "price": "2 gp",
     "range": null,
     "reload": null,
+    "magazine": null,
     "text": "The head of this two-handed war mattock has a long, heavy spike on one side and a broad adze blade on the other. Gwanros taught that whoever can raise a wall can bring one down, and the Ardhûm use the warpick for both.",
     "critSpec": null,
-    "access": null
+    "access": null,
+    "img": "art/weapon-warpick.webp"
    }
   ],
   "traits": [

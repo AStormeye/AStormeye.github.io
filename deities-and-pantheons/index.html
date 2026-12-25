@@ -791,7 +791,7 @@
                 </div>
                 <sc-if value="{{ cs.hasFig }}" hint-placeholder-val="{{ false }}">
                   <figure style="float:right;width:260px;margin:4px 0 18px 30px;">
-                    <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid rgba(194,106,18,.5);"><img src="{{ cs.figSrc }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
+                    <div style="position:relative;aspect-ratio:{{ cs.figRatio }};background:#0e0a07;overflow:hidden;border:1px solid rgba(194,106,18,.5);"><img src="{{ cs.figSrc }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
                     <figcaption style="font-style:italic;font-size:13.5px;color:#8f8371;text-align:center;margin-top:8px;">{{ cs.figCaption }}</figcaption>
                   </figure>
                 </sc-if>
@@ -1411,11 +1411,11 @@ class Component extends DCLogic {
       sections: [sec("Cantrips", NS.cantrips, { cols: true }), sec("Metal Spells", NS.metal, { cols: true })].filter(x => x.blocks.length) });
     const EQ = O.equipment || {};
     const wS = (EQ.weapons || []).map(wp => {
-      const ent = [["Price", wp.price], ["Damage", wp.damage], ["Bulk", wp.bulk], ["Hands", wp.hands], ["Range", wp.range], ["Reload", wp.reload], ["Category", wp.category], ["Group", wp.group], ["Access", wp.access]].filter(e => e[1] != null && e[1] !== "").map(e => ({ label: e[0], text: String(e[1]) }));
+      const ent = [["Price", wp.price], ["Damage", wp.damage], ["Bulk", wp.bulk], ["Hands", wp.hands], ["Range", wp.range], ["Reload", wp.reload], ["Magazine", wp.magazine], ["Category", wp.category], ["Group", wp.group], ["Access", wp.access]].filter(e => e[1] != null && e[1] !== "").map(e => ({ label: e[0], text: String(e[1]) }));
       const body = [{ t: "p", text: wp.text || "" }].concat(wp.critSpec ? [{ t: "p", text: "**Critical Specialization:** " + wp.critSpec }] : []);
       const st = { t: "stat", name: wp.name, kind: "Weapon", level: null, traits: [wp.rarity].concat(wp.extraTraits || [], wp.traits || []).filter(Boolean), entries: ent, body };
       const wImg = wp.img || (wp.name === "Briarfang" ? "art/weapon-briarfang.webp" : "");
-      return sec(wp.name, [st], { group: "Weapons", fig: wImg ? { src: wImg, caption: "" } : null });
+      return sec(wp.name, [st], { group: "Weapons", fig: wImg ? { src: wImg, caption: "", ratio: wp.imgRatio } : null });
     });
     const tS = (EQ.traits || []).map(tr => sec(tr.name + " — Trait", [{ t: "p", text: tr.text }], { group: "Traits" }));
     pages.push({ id: "equipment", name: "Equipment", kicker: "Weapons", tagline: "", art: (EQ.weapons || []).find(w => w.img) ? { img: (EQ.weapons || []).find(w => w.img).img } : null, intro: EQ.intro || [], boxes: [], blurb: (EQ.weapons || []).length + " weapons · " + (EQ.traits || []).length + " trait", sections: tS.concat(wS) });
@@ -1790,7 +1790,7 @@ class Component extends DCLogic {
         return {
           title: x.title, sub: x.sub, hasSub: !!x.sub, group: x.group || "", showGroup,
           ref: el => { this._c4Els[i] = el; },
-          hasFig: !!(x.fig && x.fig.src), figSrc: x.fig ? x.fig.src : "", figCaption: x.fig ? (x.fig.caption || "") : "",
+          hasFig: !!(x.fig && x.fig.src), figSrc: x.fig ? x.fig.src : "", figRatio: (x.fig && x.fig.ratio) || "2/3", figCaption: x.fig ? (x.fig.caption || "") : "",
           bodyStyle: x.cols ? { columnCount: 2, columnGap: "40px" } : {},
           blocks: this.rb(x.blocks, cctx, "16.5px")
         };
