@@ -5505,7 +5505,7 @@ window.EION_OPTIONS = {
     "price": "10 gp",
     "range": "60 ft.",
     "reload": "0",
-    "magazine": "6 slugs, 6 sp, Bulk —",
+    "magazine": "6 slugs, 6 sp, Bulk L",
     "text": "The galvarcanic artificers of Cyratis build this handheld weapon, which fires a conductive slug wrapped in galvanic charge. A voltaic discharger magazine holds 6 slugs.",
     "critSpec": null,
     "access": "You have the Galvarcanic Implants feat.",
@@ -5533,7 +5533,7 @@ window.EION_OPTIONS = {
     "price": "18 gp",
     "range": "120 ft.",
     "reload": "0",
-    "magazine": "8 slugs, 8 sp, Bulk —",
+    "magazine": "8 slugs, 8 sp, Bulk L",
     "text": "The artificers of Cyratis built this two-handed counterpart of the voltaic discharger to fire over long distances. A voltaic longcaster magazine holds 8 slugs.",
     "critSpec": null,
     "access": "You have the Galvarcanic Implants feat."
