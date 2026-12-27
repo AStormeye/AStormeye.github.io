@@ -64,8 +64,8 @@
         <span style="font-family:'Cinzel',serif;font-weight:600;letter-spacing:.34em;font-size:12px;text-transform:uppercase;color:#6a4fc4;white-space:nowrap;display:inline-flex;align-items:center;gap:12px;"><b style="font-size:15px;color:#8b6fe0;letter-spacing:0;">&#10022;</b> Tools</span>
         <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(106,79,196,.42),transparent);"></span>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;">
-        <sc-for list="{{ moduleCards }}" as="md" hint-placeholder-count="2">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;">
+        <sc-for list="{{ moduleCards }}" as="md" hint-placeholder-count="3">
           <div onClick="{{ md.go }}" style="{{ md.cardStyle }}">
             <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;">
               <span style="font-family:'Cinzel',serif;font-weight:700;font-size:54px;line-height:1;{{ md.numStyle }}">{{ md.numeral }}</span>
@@ -570,7 +570,7 @@
               </div>
             </sc-if>
             <sc-for list="{{ av.heritages }}" as="h" hint-placeholder-count="3">
-              <article style="display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 26px 80px rgba(20,12,4,.45);">
+              <article id="{{ h.anchor }}" style="display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);background:#fdfaf4;border:1px solid var(--acline,rgba(194,106,18,.3));box-shadow:0 26px 80px rgba(20,12,4,.45);">
                 <div style="position:relative;background:#ffffff;border-right:1px solid var(--acline,rgba(194,106,18,.25));padding:18px;">
                   <sc-if value="{{ h.artDark }}" hint-placeholder-val="{{ false }}">
                     <div style="position:relative;aspect-ratio:2/3;background:#0e0a07;overflow:hidden;border:1px solid var(--acborder,rgba(194,106,18,.5));"><img src="{{ h.img }}" alt="{{ h.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"></div>
@@ -1176,12 +1176,42 @@ class Component extends DCLogic {
 
   componentDidMount() {
     const check = () => {
-      if (window.CODEX_DATA && window.EION_ANCESTRIES) { this.setState({ ready: true }); }
+      if (window.CODEX_DATA && window.EION_ANCESTRIES) { this.setState({ ready: true }); this.openHash(); }
       else { this._t = setTimeout(check, 60); }
     };
     check();
+    this._onHash = () => this.openHash();
+    window.addEventListener("hashchange", this._onHash);
   }
-  componentWillUnmount() { if (this._t) clearTimeout(this._t); }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); window.removeEventListener("hashchange", this._onHash); }
+
+  // Direct links: #ancestry/<id>[/<heritage>], #deity/<name>, #class/<name>
+  openHash() {
+    let parts;
+    try { parts = decodeURIComponent(window.location.hash.slice(1)).split("/"); } catch (e) { return; }
+    const kind = parts[0], id = parts[1] || "";
+    const flat = n => String(n || "").normalize("NFD").replace(/[^A-Za-z]/g, "").toLowerCase();
+    const reset = { readerOpen: false, aReaderOpen: false, loreOpen: false, formIndex: 0, ff: "all" };
+    const top = () => window.scrollTo(0, 0);
+    if (kind === "ancestry") {
+      const all = window.EION_ANCESTRIES.ancestries, a = all.find(x => x.id === id);
+      if (!a) return;
+      const i = all.filter(x => !!x.versatile === !!a.versatile).indexOf(a);
+      const hi = (a.heritages || []).findIndex(h => h.id === parts[2]);
+      const st = a.versatile ? { view: "versatile", vi: i } : { view: "ancestry", ai: i };
+      this.setState(Object.assign(reset, st, { aTab: hi > -1 ? "heritages" : "overview" }), () => {
+        top();
+        if (hi > -1) setTimeout(() => this.scrollToEl(document.getElementById("heritage-" + parts[2])), 250);
+      });
+    } else if (kind === "deity") {
+      window.CODEX_DATA.pantheons.forEach((p, pi) => p.deities.forEach((d, di) => {
+        if (flat(d.name) === flat(id)) this.setState(Object.assign(reset, { view: "pantheon", pi, di }), top);
+      }));
+    } else if (kind === "class") {
+      const ci = this.ch4Pages().findIndex(p => flat(p.name || p.title) === flat(id));
+      if (ci > -1) this.setState({ view: "ch4", ci }, top);
+    }
+  }
 
   hexToRgba(hex, a) {
     const h = (hex || "#e2911c").replace("#", "");
@@ -1562,7 +1592,10 @@ class Component extends DCLogic {
         blurb: "Custom token forms for Pathfinder 2e \u2014 swap art and size manually, by effect, or by equipped armor.",
         count: "Foundry VTT \u00b7 v1.1.0", accent: "#8b6fe0",
         go: () => this.setState({ view: "tools", mi: 0 }) }
-    ]).map(md => Object.assign({}, md, {
+    ]).concat([{ numeral: "?", kicker: "Quiz", title: "Character Quiz",
+        blurb: "Answer about twenty questions and get a people, a heritage, a faith and up to two classes that fit your character.",
+        count: "Pathfinder 2e \u00b7 PT / EN", accent: "#8b6fe0",
+        go: () => { window.location.href = "quiz/"; } }]).map(md => Object.assign({}, md, {
       numStyle: "color:" + md.accent + ";",
       cardStyle: Object.assign(this.gridCardStyle(md.accent), { padding: "34px 36px 26px", minHeight: "330px" })
     }));
@@ -1707,7 +1740,7 @@ class Component extends DCLogic {
       heritages: hers.map(h => {
         const n = featCount(h);
         return {
-          name: h.name, icon: h.icon, img: h.img, slot: h.artSlot || "",
+          name: h.name, anchor: "heritage-" + h.id, icon: h.icon, img: h.img, slot: h.artSlot || "",
           kicker: "Heritage · " + an.name,
           artDark: !!(h.hasArt && h.img && h.imgDark), artLight: !!(h.hasArt && h.img && !h.imgDark), artPending: !(h.hasArt && h.img),
           body: this.rb(h.body, ctxRules, "16.5px"),
