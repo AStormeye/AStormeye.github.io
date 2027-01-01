@@ -4288,8 +4288,7 @@ window.EION_OPTIONS = {
    "kind": "thaumaturge-implement",
    "status": "Playtest",
    "art": {
-    "img": "art/court-of-yore-2.webp",
-    "ratio": "4/5",
+    "img": "art/court-of-yore-3.webp",
     "caption": "Thessirel Coldstitch, Nurian thaumaturge"
    }
   },
