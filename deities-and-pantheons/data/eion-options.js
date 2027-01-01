@@ -4095,7 +4095,7 @@ window.EION_OPTIONS = {
      "items": [
       {
        "t": "p",
-       "text": "The Dane made the Court of Seventy-Eight to question gods who have already died and gods who have yet to die. Their Kings of Yore lie deep in the Spirit Realms, outside the order of time, and a skilled reader can bring back an answer from a death that hasn't happened. The old empire of Kagol carried the deck into every tavern in Eion, and most people who shuffle it today know it only as a game."
+       "text": "The Dane made the Court of Seventy-Eight to question gods who have already died and gods who have yet to die. Their Kings of Yore lie deep in the Spirit Realms, outside the order of time, and a skilled reader can bring back an answer from a death that hasn't happened. The old empire of Kagol carried the deck into every tavern in Eion, and most people who shuffle it today know it only as a game. The deck's six suits answer to three estates: Iron holds Sword and Dagger, Blood holds Hammer and Chalice, and Light holds Crown and Mirror."
       },
       {
        "t": "p",
@@ -4109,7 +4109,7 @@ window.EION_OPTIONS = {
      "items": [
       {
        "t": "p",
-       "text": "Choose Iron, Blood, or Light. You gain the Hold Court action. Your cards can't also be your weapon implement."
+       "text": "Choose an estate: Iron, Blood, or Light. You gain the Hold Court action. Your cards can't also be your weapon implement."
       },
       {
        "t": "stat",
@@ -4131,11 +4131,11 @@ window.EION_OPTIONS = {
        "body": [
         {
          "t": "p",
-         "text": "You fan out your cards, and each one takes an edge in your hand. While you're in this stance, you can wield your cards as a dagger with the thrown 20 feet trait. Thrown cards return to the deck after the Strike, and runes etched on the deck apply to every card. Your cards count as the material of each color you've chosen: cold iron for Iron, standard-grade peachwood for Blood, or silver for Light."
+         "text": "You fan out your cards, and each one takes an edge in your hand. While you're in this stance, you can wield your cards as a dagger with the thrown 20 feet trait. Thrown cards return to the deck after the Strike, and runes etched on the deck apply to every card. Your cards count as the material of each estate you've chosen: cold iron for Iron, standard-grade peachwood for Blood, or silver for Light."
         },
         {
          "t": "p",
-         "text": "Once per round, when you hit a creature with a card Strike, you can apply the benefit of a color you've chosen."
+         "text": "Once per round, when you hit a creature with a card Strike, you can apply the benefit of an estate you've chosen."
         },
         {
          "t": "ul",
@@ -4155,7 +4155,7 @@ window.EION_OPTIONS = {
      "items": [
       {
        "t": "p",
-       "text": "Choose a second color. Each time you apply a benefit, you pick which of your colors to use."
+       "text": "Choose a second estate. Each time you apply a benefit, you pick which of your estates to use."
       }
      ]
     },
@@ -4165,7 +4165,7 @@ window.EION_OPTIONS = {
      "items": [
       {
        "t": "p",
-       "text": "The first time you fail, but don't critically fail, a card Strike against the target of your Exploit Vulnerability, the card turns up reversed: it missed here, but it has already struck somewhere along the River of Time. You apply the benefit of one of your colors as if you had hit. This doesn't count against your limit of once per round."
+       "text": "A card that misses now may already have struck elsewhere along the River of Time. When you use Intensify Vulnerability, the first time you fail a card Strike against the target of your Exploit Vulnerability before the start of your next turn, the card turns up reversed. You apply the benefit of one of your estates as if the Strike had hit. This doesn't count against Hold Court's limit of once per round. A critical failure doesn't turn the card or use up this benefit."
       }
      ]
     },
@@ -4175,7 +4175,7 @@ window.EION_OPTIONS = {
      "items": [
       {
        "t": "p",
-       "text": "You gain the third color. When you critically hit with a card Strike and apply a benefit, you can apply the benefits of two different colors instead of one."
+       "text": "You gain the third estate. When you critically hit with a card Strike and apply a benefit, you can apply the benefits of two different estates instead of one."
       }
      ]
     },
@@ -4270,7 +4270,7 @@ window.EION_OPTIONS = {
        "entries": [
         {
          "label": "Prerequisites",
-         "text": "Court of Yore implement, Iron"
+         "text": "Court of Yore implement, Iron estate"
         }
        ],
        "body": [
