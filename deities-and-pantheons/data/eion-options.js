@@ -4286,7 +4286,12 @@ window.EION_OPTIONS = {
    "id": "court-of-yore",
    "name": "Court of Yore",
    "kind": "thaumaturge-implement",
-   "status": "Playtest"
+   "status": "Playtest",
+   "art": {
+    "img": "art/court-of-yore-2.webp",
+    "ratio": "4/5",
+    "caption": "Thessirel Coldstitch, Nurian thaumaturge"
+   }
   },
   {
    "title": "Scyvoss",
