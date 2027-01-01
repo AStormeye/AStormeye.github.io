@@ -1,4 +1,4 @@
-/* O Trovador — Chapter IV · Classes & Player Options · data (gerado em 2026-12-25) */
+/* O Trovador — Chapter IV · Classes & Player Options · data (gerado em 2027-01-01) */
 window.EION_OPTIONS = {
  "classes": [
   {
@@ -4085,6 +4085,208 @@ window.EION_OPTIONS = {
     "img2": "art/fallow-2.webp",
     "caption": "Davenne Hollowroot, Raveran druid"
    }
+  },
+  {
+   "title": "Court of Yore — Thaumaturge Implement",
+   "sections": [
+    {
+     "title": "",
+     "lvl": 2,
+     "items": [
+      {
+       "t": "p",
+       "text": "The Dane made the Court of Seventy-Eight to question gods who have already died and gods who have yet to die. Their Kings of Yore lie deep in the Spirit Realms, outside the order of time, and a skilled reader can bring back an answer from a death that hasn't happened. The old empire of Kagol carried the deck into every tavern in Eion, and most people who shuffle it today know it only as a game."
+      },
+      {
+       "t": "p",
+       "text": "Thaumaturges who take the cards as their implement learn the older use. They don't need Dane blood or a priest's vows, only the patience to hold a card at the point where it touches the Spirit Realms. When that card strikes, something crosses over with it. Iron brings the weight of a judgment already passed, and the card bursts under it. Blood carries back the strength of those bound to you, and an ally draws on it. Light reaches past the body and cuts the spirit."
+      }
+     ]
+    },
+    {
+     "title": "Initiate Benefit — 1st",
+     "lvl": 2,
+     "items": [
+      {
+       "t": "p",
+       "text": "Choose Iron, Blood, or Light. You gain the Hold Court action. Your cards can't also be your weapon implement."
+      },
+      {
+       "t": "stat",
+       "name": "Hold Court",
+       "kind": "Action",
+       "level": null,
+       "action": "1",
+       "traits": [
+        "Occult",
+        "Stance",
+        "Thaumaturge"
+       ],
+       "entries": [
+        {
+         "label": "Requirements",
+         "text": "You're holding your Court of Yore implement."
+        }
+       ],
+       "body": [
+        {
+         "t": "p",
+         "text": "You fan out your cards, and each one takes an edge in your hand. While you're in this stance, you can wield your cards as a dagger with the thrown 20 feet trait. Thrown cards return to the deck after the Strike, and runes etched on the deck apply to every card. Your cards count as the material of each color you've chosen: cold iron for Iron, standard-grade peachwood for Blood, or silver for Light."
+        },
+        {
+         "t": "p",
+         "text": "Once per round, when you hit a creature with a card Strike, you can apply the benefit of a color you've chosen."
+        },
+        {
+         "t": "ul",
+         "items": [
+          "**Iron** The card explodes. The target and each creature within 5 feet of it take 1d6 bludgeoning damage per weapon damage die, with a basic Reflex save against your class DC.",
+          "**Blood** One ally within 30 feet gains 3 temporary Hit Points per weapon damage die until the start of your next turn.",
+          "**Light** The target takes 1d6 spirit damage per weapon damage die."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Adept Benefit — 7th",
+     "lvl": 2,
+     "items": [
+      {
+       "t": "p",
+       "text": "Choose a second color. Each time you apply a benefit, you pick which of your colors to use."
+      }
+     ]
+    },
+    {
+     "title": "Intensify Vulnerability — 9th",
+     "lvl": 2,
+     "items": [
+      {
+       "t": "p",
+       "text": "The first time you fail, but don't critically fail, a card Strike against the target of your Exploit Vulnerability, the card turns up reversed: it missed here, but it has already struck somewhere along the River of Time. You apply the benefit of one of your colors as if you had hit. This doesn't count against your limit of once per round."
+      }
+     ]
+    },
+    {
+     "title": "Paragon Benefit — 17th",
+     "lvl": 2,
+     "items": [
+      {
+       "t": "p",
+       "text": "You gain the third color. When you critically hit with a card Strike and apply a benefit, you can apply the benefits of two different colors instead of one."
+      }
+     ]
+    },
+    {
+     "title": "Thaumaturge Feats",
+     "lvl": 2,
+     "items": [
+      {
+       "t": "stat",
+       "name": "Card in the Wound",
+       "kind": "Feat",
+       "level": 2,
+       "action": "1",
+       "traits": [
+        "Flourish",
+        "Thaumaturge"
+       ],
+       "entries": [
+        {
+         "label": "Prerequisites",
+         "text": "Court of Yore implement"
+        },
+        {
+         "label": "Requirements",
+         "text": "You're in the Hold Court stance."
+        }
+       ],
+       "body": [
+        {
+         "t": "p",
+         "text": "Your card stays buried in your enemy, and any ally can drive it deeper. Make a ranged Strike with a card against the target of your Exploit Vulnerability. If you hit, the next ally who hits that creature with a Strike before the start of your next turn deals additional spirit damage equal to 2 + half your level."
+        }
+       ]
+      },
+      {
+       "t": "stat",
+       "name": "The Court's Long Reach",
+       "kind": "Feat",
+       "level": 2,
+       "action": "",
+       "traits": [
+        "Thaumaturge"
+       ],
+       "entries": [
+        {
+         "label": "Prerequisites",
+         "text": "Court of Yore implement"
+        }
+       ],
+       "body": [
+        {
+         "t": "p",
+         "text": "Distance is no shelter from a card with your enemy's name on it. While you're in the Hold Court stance, the range increment of your thrown cards increases by 10 feet, and your ranged card Strikes against the target of your Exploit Vulnerability ignore lesser cover."
+        }
+       ]
+      },
+      {
+       "t": "stat",
+       "name": "Opening Hand",
+       "kind": "Feat",
+       "level": 2,
+       "action": "1",
+       "traits": [
+        "Thaumaturge"
+       ],
+       "entries": [
+        {
+         "label": "Prerequisites",
+         "text": "Court of Yore implement"
+        },
+        {
+         "label": "Requirements",
+         "text": "You're holding your Court of Yore implement and aren't in the Hold Court stance."
+        }
+       ],
+       "body": [
+        {
+         "t": "p",
+         "text": "You deal the first card and read your enemy in it. You Hold Court and then Exploit Vulnerability."
+        }
+       ]
+      },
+      {
+       "t": "stat",
+       "name": "Three Edges",
+       "kind": "Feat",
+       "level": 2,
+       "action": "",
+       "traits": [
+        "Thaumaturge"
+       ],
+       "entries": [
+        {
+         "label": "Prerequisites",
+         "text": "Court of Yore implement, Iron"
+        }
+       ],
+       "body": [
+        {
+         "t": "p",
+         "text": "Iron passes judgment by weight, by blade, or by point, and you choose the sentence. When you apply the Iron benefit, you can have the explosion deal piercing or slashing damage instead of bludgeoning damage. Your card Strikes gain the versatile B trait while you're in the Hold Court stance."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "court-of-yore",
+   "name": "Court of Yore",
+   "kind": "thaumaturge-implement",
+   "status": "Playtest"
   },
   {
    "title": "Scyvoss",
